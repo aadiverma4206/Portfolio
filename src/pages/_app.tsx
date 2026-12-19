@@ -3,18 +3,22 @@ import { type AppType } from "next/dist/shared/lib/utils";
 import "@/styles/globals.css";
 import "@/styles/locomotive-scroll.css";
 
-import { DM_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
-const dmSans = DM_Sans({
+const inter = Inter({
   display: "swap",
   subsets: ["latin"],
+  variable: "--font-inter",
 });
 
 const MyApp: AppType = ({ Component, pageProps }) => {
   return (
-    <div lang={"en"} className={dmSans.className}>
-      <Component {...pageProps} />
-    </div>
+    <ThemeProvider>
+      <div lang={"en"} className={`${inter.variable} font-ios`}>
+        <Component {...pageProps} />
+      </div>
+    </ThemeProvider>
   );
 };
 

@@ -15,6 +15,15 @@ const withPWA = WithPWA({
 const config = withPWA({
   reactStrictMode: true,
 
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+    ],
+  },
+
   // ✅ REQUIRED for Docker production
   output: "standalone",
 

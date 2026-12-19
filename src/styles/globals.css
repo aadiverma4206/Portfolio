@@ -6,33 +6,65 @@
 
 @layer base {
   :root {
-    --background: 240 27.9% 5.7%;
-    --foreground: 210 40% 98%;
+    --background: 30 33% 97%;
+    --foreground: 20 25% 8%;
 
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 30 30% 99%;
+    --card-foreground: 20 25% 8%;
 
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 30 30% 99%;
+    --popover-foreground: 20 25% 8%;
 
-    --primary: 237 99% 74%;
-    --primary-foreground: 0 0% 0%;
+    --primary: 24 85% 48%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 214.2 98.47% 74.31%;
-    --secondary-foreground: 218 11% 65%;
+    --secondary: 34 92% 55%;
+    --secondary-foreground: 22 18% 36%;
 
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
+    --muted: 28 20% 91%;
+    --muted-foreground: 22 20% 24%;
 
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
+    --accent: 28 24% 93%;
+    --accent-foreground: 20 25% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 28 20% 85%;
+    --input: 28 20% 85%;
+    --ring: 24 85% 48%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 20 24% 4%;
+    --foreground: 30 30% 96%;
+
+    --card: 22 22% 7%;
+    --card-foreground: 30 30% 96%;
+
+    --popover: 22 22% 6%;
+    --popover-foreground: 30 30% 96%;
+
+    --primary: 26 95% 62%;
+    --primary-foreground: 20 30% 6%;
+
+    --secondary: 36 96% 72%;
+    --secondary-foreground: 28 16% 68%;
+
+    --muted: 22 18% 14%;
+    --muted-foreground: 30 24% 80%;
+
+    --accent: 22 18% 15%;
+    --accent-foreground: 30 30% 96%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 30 30% 96%;
 
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
+    --border: 24 18% 16%;
+    --input: 24 18% 16%;
+    --ring: 26 95% 62%;
 
     --radius: 0.5rem;
   }
@@ -53,9 +85,17 @@
   }
   html {
     @apply antialiased;
+    scroll-behavior: smooth;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+      var(--font-inter), "Helvetica Neue", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
   body {
-    @apply bg-background text-foreground cursor-wait;
+    @apply bg-background text-foreground transition-colors duration-300;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+      var(--font-inter), "Helvetica Neue", system-ui, sans-serif;
   }
   section {
     scroll-margin-top: 60px;
@@ -80,19 +120,27 @@
 
 /* custom styles */
 @layer base {
+  .font-ios {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+      var(--font-inter), "Helvetica Neue", system-ui, sans-serif;
+  }
   .clash-grotesk {
-    font-family: "ClashGrotesk-Variable", sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+      var(--font-inter), "Helvetica Neue", system-ui, sans-serif;
+    letter-spacing: -0.025em;
   }
   .text-gradient {
-    @apply bg-gradient-to-br from-primary to-secondary bg-clip-text text-transparent;
+    @apply bg-gradient-to-br from-amber-700 via-orange-600 to-amber-500 bg-clip-text text-transparent;
+  }
+  .dark .text-gradient {
+    @apply bg-gradient-to-br from-amber-100 via-orange-300 to-amber-400 bg-clip-text text-transparent;
   }
   .nav-active {
-    color: rgb(226 232 240) !important;
-    @apply text-sm lowercase tracking-tight text-slate-200;
+    color: hsl(var(--foreground)) !important;
+    @apply text-sm font-medium lowercase tracking-tight text-foreground;
   }
   .nav-link {
-    /* Remove the styles from nav-link class */
-    @apply text-sm lowercase tracking-tight text-slate-400;
+    @apply text-sm lowercase tracking-tight text-muted-foreground transition-colors hover:text-foreground;
   }
 
   /* blinking animation */
@@ -106,5 +154,132 @@
   }
   .animate-blink {
     animation: blink 1s infinite;
+  }
+
+  /* iPhone Liquid Glass / Water Transparency (HD Readability) */
+  .ios-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 253, 250, 0.92) 0%,
+      rgba(255, 248, 242, 0.82) 100%
+    );
+    backdrop-filter: blur(22px) saturate(190%);
+    -webkit-backdrop-filter: blur(22px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    box-shadow:
+      0 14px 38px rgba(28, 16, 8, 0.12),
+      0 2px 8px rgba(28, 16, 8, 0.06),
+      inset 0 1.5px 0 rgba(255, 255, 255, 1);
+  }
+
+  .dark .ios-glass {
+    background: linear-gradient(
+      145deg,
+      rgba(22, 17, 14, 0.84) 0%,
+      rgba(12, 9, 8, 0.74) 100%
+    );
+    border: 1px solid rgba(255, 218, 182, 0.24);
+    box-shadow:
+      0 18px 46px rgba(0, 0, 0, 0.62),
+      0 2px 10px rgba(0, 0, 0, 0.35),
+      inset 0 1.5px 0 rgba(255, 228, 200, 0.28);
+  }
+
+  .ios-water-pill {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 247, 238, 0.75) 100%
+    );
+    backdrop-filter: blur(14px) saturate(170%);
+    -webkit-backdrop-filter: blur(14px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 2px 8px rgba(28, 16, 8, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  .dark .ios-water-pill {
+    background: linear-gradient(
+      180deg,
+      rgba(34, 26, 22, 0.82) 0%,
+      rgba(18, 14, 12, 0.72) 100%
+    );
+    border: 1px solid rgba(255, 215, 175, 0.24);
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(255, 225, 195, 0.24);
+  }
+
+  /* Apple Liquid Glass Circular Orb & Concentric Rings */
+  .ios-circle {
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 255, 255, 0.9) 0%,
+      rgba(255, 238, 220, 0.4) 58%,
+      rgba(245, 175, 120, 0.14) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.82);
+    box-shadow:
+      0 8px 24px rgba(120, 53, 15, 0.08),
+      inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  }
+
+  .dark .ios-circle {
+    background: radial-gradient(
+      circle at 30% 25%,
+      rgba(255, 215, 180, 0.22) 0%,
+      rgba(234, 120, 50, 0.08) 55%,
+      rgba(20, 12, 8, 0.25) 100%
+    );
+    border: 1px solid rgba(255, 200, 155, 0.24);
+    box-shadow:
+      0 10px 28px rgba(0, 0, 0, 0.45),
+      inset 0 1px 2px rgba(255, 220, 185, 0.3);
+  }
+
+  .ios-ring {
+    border-radius: 9999px;
+    border: 1px solid rgba(217, 119, 6, 0.22);
+    box-shadow: inset 0 0 28px rgba(234, 88, 12, 0.06);
+  }
+
+  .dark .ios-ring {
+    border: 1px solid rgba(253, 186, 116, 0.16);
+    box-shadow: inset 0 0 28px rgba(251, 146, 60, 0.08);
+  }
+
+  /* Overlapping 3D Apple Glass Spheres (Titanium Amber / Copper Rim Light) */
+  .apple-sphere {
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle at 28% 24%,
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(254, 215, 170, 0.32) 38%,
+      rgba(234, 88, 12, 0.12) 76%,
+      rgba(255, 237, 213, 0.55) 100%
+    );
+    border: 1px solid rgba(234, 88, 12, 0.25);
+    box-shadow:
+      inset 0 2px 18px rgba(255, 255, 255, 0.9),
+      inset -18px -22px 46px rgba(234, 88, 12, 0.22),
+      0 24px 60px rgba(154, 52, 18, 0.08);
+  }
+
+  .dark .apple-sphere {
+    background: radial-gradient(
+      circle at 30% 24%,
+      rgba(255, 228, 204, 0.14) 0%,
+      rgba(120, 53, 15, 0.18) 38%,
+      rgba(18, 11, 8, 0.82) 78%,
+      rgba(251, 146, 60, 0.32) 100%
+    );
+    border: 1px solid rgba(253, 186, 116, 0.34);
+    box-shadow:
+      inset 0 2px 16px rgba(255, 237, 213, 0.32),
+      inset -20px -24px 54px rgba(234, 88, 12, 0.35),
+      inset 16px 18px 40px rgba(0, 0, 0, 0.7),
+      0 24px 70px rgba(0, 0, 0, 0.6);
   }
 }
