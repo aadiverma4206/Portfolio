@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { site } from "@/content/site";
+import type { SiteInfo } from "@/content/site";
 
 function useClock(tz: string) {
   const [now, setNow] = useState<string | null>(null);
@@ -16,7 +16,7 @@ function useClock(tz: string) {
   return now;
 }
 
-export function TopBar() {
+export function TopBar({ site }: { site: Pick<SiteInfo, "name" | "handle" | "timezone" | "available" | "location"> }) {
   const time = useClock(site.timezone);
   return (
     <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between px-5 py-4 md:px-8">

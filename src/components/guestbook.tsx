@@ -25,18 +25,29 @@ export function Guestbook() {
   const last = useRef<{ x: number; y: number } | null>(null);
   const [color, setColor] = useState("#111111");
   const [dirty, setDirty] = useState(false);
+  const dirtyRef = useRef(false);
   const notes = noteStore.use();
   const { play } = useSound();
 
-  useEffect(() => {
-    const c = canvas.current!;
+  const syncCanvas = (c: HTMLCanvasElement) => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     c.width = c.clientWidth * dpr;
     c.height = c.clientHeight * dpr;
     const ctx = c.getContext("2d")!;
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
+  };
+
+  useEffect(() => {
+    const c = canvas.current!;
+    const onResize = () => {
+      if (!dirtyRef.current) syncCanvas(c);
+    };
+    onResize();
+    const ro = new ResizeObserver(onResize);
+    ro.observe(c);
+    return () => ro.disconnect();
   }, []);
 
   const pos = (e: React.PointerEvent) => {
@@ -49,6 +60,7 @@ export function Guestbook() {
     canvas.current!.setPointerCapture(e.pointerId);
     drawing.current = true;
     last.current = pos(e);
+    dirtyRef.current = true;
     setDirty(true);
   };
   const move = (e: React.PointerEvent) => {
@@ -73,6 +85,8 @@ export function Guestbook() {
   const clear = () => {
     const c = canvas.current!;
     c.getContext("2d")!.clearRect(0, 0, c.width, c.height);
+    dirtyRef.current = false;
+    syncCanvas(c);
     setDirty(false);
   };
 
@@ -107,7 +121,7 @@ export function Guestbook() {
             )}
           </div>
 
-          <div className="mt-4 flex items-center gap-2">
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             {["#111111", "#2B3BE6", "#FF6B3D"].map((c) => (
               <button
                 key={c}
@@ -134,7 +148,7 @@ export function Guestbook() {
         </div>
 
         {/* The wall */}
-        <ul className="grid grid-cols-2 content-start gap-5 sm:grid-cols-3">
+        <ul className="grid grid-cols-2 content-start gap-3.5 sm:grid-cols-3 sm:gap-5">
           <AnimatePresence initial={false}>
             {notes.map((n) => (
               <motion.li

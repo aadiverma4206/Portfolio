@@ -7,17 +7,19 @@ import { StackSection } from "@/components/stack-section";
 import { Guestbook } from "@/components/guestbook";
 import { Contact } from "@/components/contact";
 
+import { jobs, projects, site, stack } from "@/content/site";
+
 export default function Home() {
   return (
     <main>
-      <TopBar />
-      <Hero />
-      <StitchSection />
-      <WorkSection />
-      <ExperienceSection />
-      <StackSection />
+      <TopBar site={site} />
+      <Hero site={site} />
+      <StitchSection story={site.stitchStory} />
+      <WorkSection projects={projects} />
+      <ExperienceSection jobs={jobs} />
+      <StackSection stack={stack} />
       <Guestbook />
-      <Contact />
+      <Contact site={site} jobs={jobs} />
     </main>
   );
 }

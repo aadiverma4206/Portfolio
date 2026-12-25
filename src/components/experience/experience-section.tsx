@@ -2,11 +2,11 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { jobs, type Job } from "@/content/site";
+import type { Job } from "@/content/site";
 import { Doodle } from "@/components/doodle/doodle";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
 
-export function ExperienceSection() {
+export function ExperienceSection({ jobs }: { jobs: Job[] }) {
   return (
     <section id="experience" className="px-5 py-32 md:px-8">
       <div className="mx-auto max-w-[1080px]">
@@ -67,7 +67,7 @@ function JobRow({ job, flip }: { job: Job; flip: boolean }) {
         <p className="text-[15px] font-medium">{job.role}</p>
         <p className="text-[15px] opacity-75">@ {job.company}</p>
         <Doodle name={job.doodle} className="absolute -bottom-6 -right-4 h-[78%] w-[78%] opacity-25" stroke="currentColor" strokeWidth={2.4} />
-        <span className="absolute bottom-5 left-6 rounded-full bg-black/15 px-3 py-1 text-[13px] backdrop-blur-sm">
+        <span className="absolute bottom-5 left-6 max-w-[calc(100%-3rem)] truncate rounded-full bg-black/15 px-3 py-1 text-[13px] backdrop-blur-sm">
           {job.when}
           {job.where ? ` · ${job.where}` : ""}
         </span>
@@ -87,7 +87,7 @@ function JobRow({ job, flip }: { job: Job; flip: boolean }) {
           ))}
         </ul>
         <div
-          className="relative mt-10 h-[210px] w-full max-w-[440px]"
+          className="relative mt-10 h-[170px] w-full max-w-[440px] origin-center scale-[0.72] sm:h-[210px] sm:scale-100"
           onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
           onPointerLeave={() => setHover(false)}
         >

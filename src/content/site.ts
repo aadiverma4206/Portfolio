@@ -53,7 +53,7 @@ export type Job = {
 export const site = {
   name: "Aditya",
   fullName: "Aditya Kumar",
-  handle: "aadiverma4206",
+  handle: "Aadi",
   role: "Full Stack Developer",
   tagline:
     "I build secure, scalable web and mobile applications with ASP.NET Core MVC, Flutter, React, Angular, Node.js, Express.js, and MySQL — from role-based systems to responsive interfaces.",
@@ -69,6 +69,7 @@ export const site = {
     { label: "LinkedIn", href: "https://www.linkedin.com/in/aadiverma4206/" },
     { label: "X / Twitter", href: "https://x.com/aadiverma4206" },
     { label: "Instagram", href: "https://instagram.com/aadiverma4206" },
+    { label: "Reddit", href: "https://www.reddit.com/user/aadiverma4206/" },
     { label: "Facebook", href: "https://facebook.com/aadiverma4206" },
     { label: "YouTube", href: "https://www.youtube.com/@aadiverma4206" },
     { label: "Snapchat", href: "https://www.snapchat.com/add/aadiverma4206" },
@@ -95,6 +96,7 @@ export const projects: Project[] = [
     role: "Full Stack Developer · Botivate",
     stack: ["Flutter", "React", "TypeScript", "Prisma", "Supabase"],
     github: "https://github.com/aadiverma4206",
+    live: "https://zold.in/",
     tone: "#E5322B",
     ink: "#FFF7F2",
     doodle: "phone",
@@ -114,8 +116,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "fifa-all-stars",
-    title: "FIFA All Stars",
+    slug: "all-stars-arena",
+    title: "All Stars Arena",
     kind: "Web",
     year: "2026",
     blurb: "3D-enhanced football club management platform with role-based dashboards.",
@@ -124,13 +126,14 @@ export const projects: Project[] = [
     role: "Full Stack Developer · Botivate",
     stack: ["React 19", "Vite", "Tailwind CSS", "Three.js", "Zustand", "Framer Motion"],
     github: "https://github.com/aadiverma4206",
+    live: "https://allstarsarenaweb.vercel.app/",
     tone: "#2B3BE6",
     ink: "#F6F4EF",
     doodle: "spark",
     sections: [
       {
         heading: "What it is",
-        body: "A live football management web platform supporting complete club operations and multi-tier role workflows for Players, Managers, Admins, and Super Admins.",
+        body: "All Stars Arena is a live football management web platform supporting complete club operations and multi-tier role workflows for Players, Managers, Admins, and Super Admins.",
       },
       {
         heading: "What I built",
@@ -143,13 +146,39 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "auto-rocket",
+    title: "Auto Rocket",
+    kind: "Full-stack",
+    year: "2026",
+    blurb: "AI-powered business automation platform unifying CRM, inventory, HRMS, and MIS workflows.",
+    description:
+      "An AI-powered business automation and operations platform built at Botivate Services LLP, connecting 20+ modules—from CRM, procurement, and inventory to production, HRMS, task delegation, and live MIS dashboards.",
+    role: "Full Stack Developer · Botivate",
+    stack: ["React", "TypeScript", "Node.js", "PostgreSQL", "AI Agents", "REST APIs"],
+    github: "https://github.com/aadiverma4206",
+    live: "https://www.autorocket.in/",
+    tone: "#161616",
+    ink: "#F6F4EF",
+    doodle: "plane",
+    sections: [
+      {
+        heading: "What it is",
+        body: "Auto Rocket is an integrated business automation platform designed for growing teams and manufacturers to replace scattered spreadsheets with connected workflows across sales, procurement, store inventory, production, and HR.",
+      },
+      {
+        heading: "What I built",
+        body: "Built full-stack modules, role-based director and operations dashboards, automated follow-ups, task delegation flows, and AI-assisted workflows backed by clean REST APIs and relational schemas.",
+      },
+    ],
+  },
+  {
     slug: "drug-tracking-system",
     title: "Drug Tracking System",
     kind: "Full-stack",
     year: "2026",
     blurb: "Live government mobile app & website for inventory, stock, sales, and inspections.",
     description:
-      "Developed for State Centre (NIC), Raipur, C.G. — a live Drug Tracking System across mobile and web built with Flutter, Node.js, Express.js, and MySQL.",
+      "Developed for NIC State Centre Mantralay, Raipur C.G. — a live Drug Tracking System across mobile and web built with Flutter, Node.js, Express.js, and MySQL.",
     role: "Mobile App Developer · NIC Raipur",
     stack: ["Flutter", "Node.js", "Express.js", "MySQL", "JWT", "Swagger"],
     github: "https://github.com/aadiverma4206",
@@ -159,7 +188,7 @@ export const projects: Project[] = [
     sections: [
       {
         heading: "The scope",
-        body: "Built at State Centre (NIC), Raipur to digitize and monitor drug distribution across inventory, stock, invoices, sales, and inspection workflows.",
+        body: "Built at NIC State Centre Mantralay, Raipur C.G. to digitize and monitor drug distribution across inventory, stock, invoices, sales, and inspection workflows.",
       },
       {
         heading: "What I built",
@@ -182,6 +211,7 @@ export const projects: Project[] = [
     role: "Full Stack Developer · Botivate",
     stack: ["Flutter", "React", "Node.js", "PostgreSQL", "REST APIs"],
     github: "https://github.com/aadiverma4206",
+    live: "https://www.frogplanner.in/",
     tone: "#F2C94C",
     ink: "#111111",
     doodle: "pencil",
@@ -193,31 +223,6 @@ export const projects: Project[] = [
       {
         heading: "What I built",
         body: "Built core task management features, responsive UI across Flutter and React, and reliable REST API integration backed by Node.js and PostgreSQL.",
-      },
-    ],
-  },
-  {
-    slug: "pickle-play",
-    title: "Pickle Play",
-    kind: "Web",
-    year: "2026",
-    blurb: "Live court booking, scheduling, and management web application.",
-    description:
-      "A court management web application built at Botivate Services LLP using React, Node.js, and MySQL, streamlining court booking, scheduling, and administrative workflows.",
-    role: "Full Stack Developer · Botivate",
-    stack: ["React", "Node.js", "MySQL", "REST APIs"],
-    github: "https://github.com/aadiverma4206",
-    tone: "#FF6B3D",
-    ink: "#111111",
-    doodle: "chart",
-    sections: [
-      {
-        heading: "What it is",
-        body: "Pickle Play is a live web platform for managing pickleball courts, player reservations, and daily schedules.",
-      },
-      {
-        heading: "What I built",
-        body: "Developed court booking, scheduling, and management modules alongside REST APIs and database-driven workflows in Node.js and MySQL.",
       },
     ],
   },
@@ -255,7 +260,7 @@ export const jobs: Job[] = [
     when: "2025 – Present",
     where: "1+ Year",
     blurb:
-      "Shipped live web and mobile products including Zold App (Play Store & Web), Frog Planner (App Store, Play Store & Web), FIFA All Stars, Leather Development System, Pickle Play, and Rigga Rewards — spanning React 19, Three.js, Flutter, ASP.NET Core MVC, Node.js, PostgreSQL, Prisma, and Supabase.",
+      "Shipped live web and mobile products including Zold App (App Store, Play Store & Web), Frog Planner (App Store, Play Store & Web), All Stars Arena (App Store, Play Store & Web), Smash Up India (App Store & Play Store), Auto Rocket, Leather Development System, and Rigga Rewards — spanning React 19, Three.js, Flutter, ASP.NET Core MVC, Node.js, PostgreSQL, Prisma, and Supabase.",
     tags: ["Flutter", "React 19", "ASP.NET Core MVC", "Node.js", "PostgreSQL", "Supabase", "Three.js"],
     tone: "#2B3BE6",
     ink: "#F6F4EF",
@@ -267,9 +272,9 @@ export const jobs: Job[] = [
     ],
   },
   {
-    company: "State Centre (NIC), Raipur",
+    company: "NIC State Centre Mantralay, Raipur C.G.",
     role: "Mobile & Web Developer",
-    when: "Jan 2026 – May 2026",
+    when: "Jan 2026 – July 2026",
     where: "6 Months Internship",
     blurb:
       "Built the live Drug Tracking System (Mobile App & Website) with Flutter, Node.js, Express.js, and MySQL, plus the Database Description Management System using Ionic, Angular, Node.js, Bootstrap, and MySQL with JWT auth, Swagger, and Render/Railway deployments.",
@@ -286,7 +291,7 @@ export const jobs: Job[] = [
   {
     company: "Adyant Softech · Tutedude · PRSU",
     role: "Full Stack & Flutter Developer",
-    when: "Nov 2025 – Feb 2026",
+    when: "July 2025 – December 2025",
     where: "Internship & Projects",
     blurb:
       "Completed a 6-month internship at Adyant Softech alongside Flutter certification and built mobile applications including an E-Commerce Mobile App (Tutedude) and the PRSU Tour Mobile App with Flutter, Firebase, Node.js, AI features, and location-based services.",
@@ -321,6 +326,7 @@ export const education = [
   { kind: "cert", title: "Government IT Internship", short: "NIC", place: "NIC Chhattisgarh", when: "6 Months" },
   { kind: "cert", title: "Software Development Internship", short: "INTERN", place: "Adyant Softech", when: "6 Months" },
   { kind: "cert", title: "Flutter Development Certification", short: "FLUTTER", place: "Tutedude, Swayam", when: "Certified" },
+  { kind: "cert", title: "Technical & Programming Certification", short: "SWAYAM", place: "Swayam, Tutedude", when: "Certified" },
 ] as const;
 
 export type StackGroup = {
@@ -339,6 +345,8 @@ export const stack: StackGroup[] = [
     doodle: "pencil",
     items: [
       "React",
+      "Next.js",
+      "React Native",
       "Angular",
       "Flutter",
       "Ionic",
@@ -379,6 +387,9 @@ export const stack: StackGroup[] = [
     items: ["Google Gemini", "Claude", "OpenAI Codex", "Antigravity", "Axios", "Mongoose", "bcrypt.js"],
   },
 ];
+
+export type SiteInfo = typeof site;
+export type EducationItem = (typeof education)[number];
 
 /** Flat list, for places that just need the names. */
 export const skills = stack.flatMap((g) => g.items);

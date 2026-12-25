@@ -4,21 +4,21 @@ import Link from "next/link";
 import { useLayoutEffect, useMemo, useRef, useState, ViewTransition, type CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { projects, type Project } from "@/content/site";
+import type { Project } from "@/content/site";
 import { Cover } from "./cover";
 import { useSound } from "@/components/providers/sound";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const KINDS = Array.from(new Set(projects.map((p) => p.kind)));
-const FILTERS = ["All", ...KINDS];
 type Filter = string;
 
-export function WorkSection() {
+export function WorkSection({ projects }: { projects: Project[] }) {
+  const kinds = useMemo(() => Array.from(new Set(projects.map((p) => p.kind))), [projects]);
+  const filters = useMemo(() => ["All", ...kinds], [kinds]);
   const [filter, setFilter] = useState<Filter>("All");
   const { play } = useSound();
-  const list = useMemo(() => (filter === "All" ? projects : projects.filter((p) => p.kind === filter)), [filter]);
+  const list = useMemo(() => (filter === "All" ? projects : projects.filter((p) => p.kind === filter)), [filter, projects]);
 
   return (
     <section id="work" className="relative px-4 pb-[20vh] pt-32 md:px-8">
@@ -34,9 +34,9 @@ export function WorkSection() {
               </span>
             </h2>
           </div>
-          {KINDS.length > 1 && (
+          {kinds.length > 1 && (
           <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-1.5 rounded-full bg-paper-2 p-1">
-            {FILTERS.map((f) => {
+            {filters.map((f) => {
               const count = f === "All" ? projects.length : projects.filter((p) => p.kind === f).length;
               return (
                 <button
@@ -58,7 +58,7 @@ export function WorkSection() {
             })}
           </div>
           )}
-          {KINDS.length <= 1 && (
+          {kinds.length <= 1 && (
             <a href="https://github.com/aadiverma4206" target="_blank" rel="noreferrer" className="squiggle text-[15px] text-ink-2">
               More on GitHub ↗
             </a>

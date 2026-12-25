@@ -100,7 +100,7 @@ export function AvatarBuilder({ config, onDone }: { config: AvatarConfig; onDone
         {/* Rails */}
         <div className="flex min-w-0 flex-col">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div role="tablist" aria-label="Avatar parts" className="flex gap-1 text-[16px]">
+            <div role="tablist" aria-label="Avatar parts" className="flex flex-wrap gap-1 text-[16px]">
               {TABS.map((t) => (
                 <button
                   key={t.id}
@@ -142,7 +142,7 @@ export function AvatarBuilder({ config, onDone }: { config: AvatarConfig; onDone
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, transition: { duration: 0.12 } }}
               transition={{ duration: 0.28, ease: [0.23, 1, 0.32, 1] }}
-              className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4 xl:grid-cols-5"
+              className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-5"
             >
               {active.options.map((opt, i) => {
                 const selected = config[tab] === opt;

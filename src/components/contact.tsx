@@ -5,9 +5,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { Avatar } from "@/components/avatar/avatar";
 import { useAvatar } from "@/components/avatar/store";
 import { useSound } from "@/components/providers/sound";
-import { site } from "@/content/site";
+import type { Job, SiteInfo } from "@/content/site";
 
-export function Contact() {
+export function Contact({ site, jobs }: { site: Pick<SiteInfo, "name" | "email" | "socials">; jobs: Job[] }) {
   const config = useAvatar();
   const [copied, setCopied] = useState(false);
   const { play } = useSound();
@@ -37,9 +37,9 @@ export function Contact() {
           <button
             onClick={copy}
             data-cursor="copy"
-            className="press relative rounded-full bg-ink px-6 py-3.5 text-[16px] text-paper hover:bg-ink-2"
+            className="press relative max-w-full rounded-full bg-ink px-6 py-3.5 text-[16px] text-paper hover:bg-ink-2"
           >
-            {site.email}
+            <span className="break-all">{site.email}</span>
             <AnimatePresence>
               {copied && (
                 <motion.span
@@ -69,7 +69,32 @@ export function Contact() {
           ))}
         </ul>
 
-        <p className="mt-20 text-[13px] text-ink-3">
+        <div className="mt-14 w-full max-w-[960px] border-t border-dashed border-ink/15 pt-10 sm:mt-16 sm:pt-12">
+          <p className="font-mono text-xs tracking-[0.2em] text-ink-3">(WHERE I&apos;VE WORKED)</p>
+          <ul className="mt-6 grid grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
+            {jobs.map((job) => (
+              <li
+                key={job.company}
+                className="flex flex-col justify-between rounded-[20px] border border-ink/10 bg-paper-2/60 p-5"
+              >
+                <div>
+                  <p className="font-mono text-[11px] tracking-[0.14em] text-ink-3">
+                    {job.when}
+                    {job.where ? ` · ${job.where}` : ""}
+                  </p>
+                  <h3 className="mt-2 text-[17px] font-medium leading-snug tracking-[-0.01em] text-ink">
+                    {job.company}
+                  </h3>
+                  <p className="font-hand mt-0.5 text-[22px] leading-none text-cobalt">{job.role}</p>
+                  <p className="mt-3 text-[13.5px] leading-relaxed text-ink-2">{job.blurb}</p>
+                </div>
+                <p className="mt-4 font-mono text-[11px] text-ink-3">{job.tags.slice(0, 4).join(" · ")}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="mt-14 text-[13px] text-ink-3">
           Drawn &amp; built by hand by {site.name} · 2026 ·{" "}
           <span className="font-hand text-[17px]">psst, type “chai”</span>
         </p>

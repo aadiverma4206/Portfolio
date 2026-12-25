@@ -63,7 +63,7 @@ export function Dock() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-5 z-50 flex justify-center"
+      className="fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-3"
       onPointerLeave={() => {
         window.clearTimeout(timer.current);
         warm.current = false;
@@ -73,7 +73,7 @@ export function Dock() {
     >
       <div
         onPointerMove={(e) => e.pointerType === "mouse" && mouseX.set(e.clientX)}
-        className="flex items-end gap-1.5 rounded-[22px] border border-ink/[0.07] bg-paper/85 p-1.5 shadow-[0_12px_40px_-12px_rgba(17,17,17,.25)] backdrop-blur-xl"
+        className="flex items-end gap-1 rounded-[22px] border border-ink/[0.07] bg-paper/85 p-1 shadow-[0_12px_40px_-12px_rgba(17,17,17,.25)] backdrop-blur-xl sm:gap-1.5 sm:p-1.5"
       >
         {entries.map((e) => (
           <DockItem
@@ -81,17 +81,35 @@ export function Dock() {
             entry={e}
             mouseX={mouseX}
             tip={tip === e.label}
-            onHover={() => show(e.label)}
-            onClick={() => e.target && scrollToId(e.target)}
+            onHover={(pointerType) => {
+              if (pointerType === "mouse") show(e.label);
+            }}
+            onBlur={() => {
+              window.clearTimeout(timer.current);
+              setTip(null);
+            }}
+            onClick={() => {
+              setTip(null);
+              if (e.target) scrollToId(e.target);
+            }}
           />
         ))}
-        <span className="mx-1 mb-3 h-6 w-px self-center bg-ink/10" aria-hidden />
+        <span className="mx-0.5 mb-3 h-6 w-px self-center bg-ink/10 sm:mx-1" aria-hidden />
         <DockItem
           entry={{ key: "sound", label: enabled ? "Sound on" : "Sound off", icon: enabled ? "soundOn" : "soundOff" }}
-          onClick={toggle}
+          onClick={() => {
+            setTip(null);
+            toggle();
+          }}
           mouseX={mouseX}
           tip={tip === (enabled ? "Sound on" : "Sound off")}
-          onHover={() => show(enabled ? "Sound on" : "Sound off")}
+          onHover={(pointerType) => {
+            if (pointerType === "mouse") show(enabled ? "Sound on" : "Sound off");
+          }}
+          onBlur={() => {
+            window.clearTimeout(timer.current);
+            setTip(null);
+          }}
           pressed={enabled}
         />
       </div>
@@ -104,13 +122,15 @@ function DockItem({
   mouseX,
   tip,
   onHover,
+  onBlur,
   onClick,
   pressed,
 }: {
   entry: Entry;
   mouseX: MotionValue<number>;
   tip: boolean;
-  onHover: () => void;
+  onHover: (pointerType: string) => void;
+  onBlur: () => void;
   onClick?: () => void;
   pressed?: boolean;
 }) {
@@ -143,7 +163,12 @@ function DockItem({
     </motion.div>
   );
 
-  const common = { onPointerEnter: onHover, onFocus: onHover, "aria-label": entry.label } as const;
+  const common = {
+    onPointerEnter: (e: React.PointerEvent) => onHover(e.pointerType),
+    onFocus: () => onHover("mouse"),
+    onBlur,
+    "aria-label": entry.label,
+  } as const;
   if (entry.href && entry.external)
     return (
       <a href={entry.href} target="_blank" rel="noreferrer" {...common}>

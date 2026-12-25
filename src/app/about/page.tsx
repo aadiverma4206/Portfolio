@@ -7,7 +7,7 @@ import { AboutPortrait } from "@/components/about-portrait";
 import { Annotation } from "@/components/doodle/annotation";
 import { Doodle } from "@/components/doodle/doodle";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
-import { site, stack } from "@/content/site";
+import { education, jobs, site, stack } from "@/content/site";
 import { BeliefNotes, EducationNotebook } from "@/components/about-notes";
 
 export const metadata: Metadata = { title: "About", description: `About ${site.name}` };
@@ -28,12 +28,12 @@ const BELIEFS = [
 export default function About() {
   return (
     <main>
-      <TopBar />
+      <TopBar site={site} />
       <section className="px-5 pt-28 md:px-8 md:pt-36">
         <div className="mx-auto grid max-w-[1180px] gap-14 md:grid-cols-[1.2fr_1fr] md:items-center">
           <div>
             <p className="font-hand fade-in text-[28px] text-cobalt">a bit more about me...</p>
-            <h1 className="mt-2 text-[clamp(44px,6vw,92px)] font-medium leading-[0.94] tracking-[-0.045em]">
+            <h1 className="mt-2 text-[clamp(36px,6vw,92px)] font-medium leading-[0.94] tracking-[-0.045em] sm:text-[clamp(44px,6vw,92px)]">
               <span className="rise-line">
                 <span style={{ "--delay": "80ms" } as CSSProperties}>Developer by trade,</span>
               </span>
@@ -45,7 +45,7 @@ export default function About() {
               <p>
                 I&apos;m {site.fullName}, a full-stack developer from {site.location} pursuing an M.Sc. in Information
                 Technology at PRSU. With 2 years of hands-on experience across government and private organizations, I&apos;ve
-                shipped production web and mobile apps at Botivate Services LLP, State Centre (NIC) Raipur, and Adyant
+                shipped production web and mobile apps at Botivate Services LLP, NIC State Centre Mantralay, Raipur C.G., and Adyant
                 Softech.
               </p>
               <p>
@@ -54,7 +54,7 @@ export default function About() {
                 applications.
               </p>
             </div>
-            <div className="fade-up mt-9 flex gap-3" style={{ "--delay": "480ms" } as CSSProperties}>
+            <div className="fade-up mt-8 flex flex-wrap gap-3 sm:mt-9" style={{ "--delay": "480ms" } as CSSProperties}>
               <a href={site.calUrl} target="_blank" rel="noreferrer" className="press rounded-full bg-ink px-5 py-3 text-[15px] text-paper hover:bg-ink-2">
                 Book a call ↗
               </a>
@@ -64,7 +64,7 @@ export default function About() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[420px]">
-            <Annotation arrow="down-left" delay={1600} rotate={5} className="absolute -right-6 -top-16 hidden md:flex" arrowFirst arrowClassName="h-14 w-14 mt-4">
+            <Annotation arrow="down-left" delay={1600} rotate={5} className="absolute right-0 -top-16 hidden md:flex lg:-right-6" arrowFirst arrowClassName="h-14 w-14 mt-4">
               still me
             </Annotation>
             <AboutPortrait />
@@ -94,13 +94,13 @@ export default function About() {
           <div>
             <h2 className="relative inline-block text-[clamp(30px,3.4vw,48px)] font-medium tracking-[-0.035em]">
               My toolbox
-              <span className="font-hand absolute -right-4 -top-5 translate-x-full rotate-[-6deg] text-[22px] font-normal tracking-normal text-cobalt">
+              <span className="font-hand ml-2.5 inline-block rotate-[-6deg] text-[20px] font-normal tracking-normal text-cobalt sm:absolute sm:-right-4 sm:-top-5 sm:ml-0 sm:translate-x-full sm:text-[22px]">
                 (well-worn)
               </span>
             </h2>
             <dl className="mt-8 flex flex-col gap-5">
               {stack.map((g) => (
-                <div key={g.label} className="grid grid-cols-[96px_1fr] items-baseline gap-4">
+                <div key={g.label} className="grid grid-cols-1 items-baseline gap-1.5 sm:grid-cols-[120px_1fr] sm:gap-4">
                   <dt className={`font-mono text-[11px] tracking-[0.2em] uppercase ${g.exploring ? "text-cobalt" : "text-ink-3"}`}>{g.label}</dt>
                   <dd className="flex flex-wrap gap-x-1 gap-y-1.5 text-[16px] leading-snug">
                     {g.items.map((t, i) => (
@@ -125,7 +125,7 @@ export default function About() {
             <h2 className="mt-4 text-[clamp(36px,4.6vw,64px)] font-medium leading-[0.95] tracking-[-0.04em]">Education &amp; certificates</h2>
             <p className="font-hand mt-2 text-[26px] text-cobalt">the homework years</p>
           </div>
-          <EducationNotebook />
+          <EducationNotebook education={education} />
         </div>
       </section>
 
@@ -139,7 +139,7 @@ export default function About() {
           <BeliefNotes beliefs={BELIEFS} />
         </div>
       </section>
-      <Contact />
+      <Contact site={site} jobs={jobs} />
     </main>
   );
 }

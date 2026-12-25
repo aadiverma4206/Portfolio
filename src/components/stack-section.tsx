@@ -2,13 +2,13 @@
 
 import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { stack, type StackGroup } from "@/content/site";
+import type { StackGroup } from "@/content/site";
 import { Doodle } from "@/components/doodle/doodle";
 
 /** Hand-drawn box outline, stretched to fit whatever card it sits behind. */
 const BOX = "M6 8 C 120 3 260 5 394 7 C 397 70 396 150 393 213 C 260 217 130 216 7 212 C 3 150 4 70 6 8 Z";
 
-export function StackSection() {
+export function StackSection({ stack }: { stack: StackGroup[] }) {
   return (
     <section id="stack" className="px-5 py-32 md:px-8">
       <div className="mx-auto max-w-[1180px]">

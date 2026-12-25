@@ -5,14 +5,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GRID, buildAtlas } from "./shapes";
 import { Doodle } from "@/components/doodle/doodle";
-import { site } from "@/content/site";
+import type { SiteInfo } from "@/content/site";
 import { useLenis } from "@/components/providers/smooth-scroll";
 import { Annotation } from "@/components/doodle/annotation";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const STORY = site.stitchStory;
-const NAMES = [...STORY.map((s) => s.shape), "heart"];
 
 const VERT = `
 attribute vec2 aPos;
@@ -132,7 +129,7 @@ function hex(c: string): [number, number, number] {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-export function StitchSection() {
+export function StitchSection({ story }: { story: SiteInfo["stitchStory"] }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const [active, setActive] = useState(0);
@@ -140,6 +137,7 @@ export function StitchSection() {
   const lenisRef = useLenis();
 
   useEffect(() => {
+    const names = [...story.map((s) => s.shape), "heart"];
     const el = canvas.current!;
     const gl = el.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
     if (!gl) {
@@ -168,11 +166,11 @@ export function StitchSection() {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-    const atlas = buildAtlas(NAMES);
+    const atlas = buildAtlas(names);
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GRID * NAMES.length, GRID, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, atlas);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, GRID * names.length, GRID, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, atlas);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -193,7 +191,7 @@ export function StitchSection() {
       time: U("uTime"),
     };
     gl.uniform1i(U("uShapes"), 0);
-    gl.uniform1f(u.count, NAMES.length);
+    gl.uniform1f(u.count, names.length);
     gl.uniform1f(u.grid, GRID);
     gl.uniform1f(u.reduce, reduce ? 1 : 0);
     gl.uniform3fv(U("uBg"), hex("#EFECE4"));
@@ -229,7 +227,7 @@ export function StitchSection() {
       start: "top top",
       end: "bottom bottom",
       onUpdate: (self) => {
-        state.target = self.progress * (STORY.length - 1);
+        state.target = self.progress * (story.length - 1);
         setActive(Math.round(state.target));
       },
     });
@@ -290,28 +288,28 @@ export function StitchSection() {
       gl.deleteBuffer(buf);
       gl.deleteProgram(prog);
     };
-  }, []);
+  }, [story]);
 
-  const s = STORY[active] ?? STORY[0];
+  const s = story[active] ?? story[0];
 
   /** Jump to one step of the story: each step owns an equal slice of the pinned scroll. */
   const goTo = (i: number) => {
     const el = section.current;
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const y = top + (i / (STORY.length - 1)) * (el.offsetHeight - window.innerHeight);
+    const y = top + (i / (story.length - 1)) * (el.offsetHeight - window.innerHeight);
     if (lenisRef.current) lenisRef.current.scrollTo(y, { duration: 1.1 });
     else window.scrollTo({ top: y, behavior: "smooth" });
   };
 
   return (
-    <section ref={section} aria-label="A little about me, in cross-stitch" style={{ height: `${STORY.length * 100}vh` }} className="relative px-5 md:px-8">
+    <section ref={section} aria-label="A little about me, in cross-stitch" style={{ height: `${story.length * 100}vh` }} className="relative px-5 md:px-8">
       <div className="sticky top-0 h-dvh">
         <div className="mx-auto flex h-full max-w-[1240px] flex-col items-center justify-center gap-8 pb-24 pt-20 lg:grid lg:grid-cols-[1.08fr_1fr] lg:gap-10 lg:pb-0 lg:pt-0">
           {/* Story */}
           <div className="order-2 w-full lg:order-1">
             <p className="font-mono text-xs tracking-[0.2em] text-ink-3">
-              {String(active + 1).padStart(2, "0")} / {String(STORY.length).padStart(2, "0")} · A LITTLE ABOUT ME
+              {String(active + 1).padStart(2, "0")} / {String(story.length).padStart(2, "0")} · A LITTLE ABOUT ME
             </p>
             <div key={active} className="swap-enter">
               <h2 className="mt-3 text-[clamp(40px,5.3vw,84px)] font-medium leading-[0.94] tracking-[-0.045em]">{s.title}</h2>
@@ -320,7 +318,7 @@ export function StitchSection() {
 
             {/* Pattern key: every step of the story, stitched off as you go */}
             <ol className="mt-8 hidden max-w-[360px] border-t border-dashed border-ink/15 md:block lg:mt-12" aria-label="Story steps">
-              {STORY.map((step, i) => {
+              {story.map((step, i) => {
                 const state = i < active ? "done" : i === active ? "now" : "next";
                 return (
                   <li key={step.title} className="border-b border-dashed border-ink/15">
@@ -360,7 +358,7 @@ export function StitchSection() {
                 </div>
               )}
               <span className="font-hand pointer-events-none absolute bottom-3 right-5 text-[18px] text-ink-3">
-                stitched by hand, {String(active + 1).padStart(2, "0")}/{String(STORY.length).padStart(2, "0")}
+                stitched by hand, {String(active + 1).padStart(2, "0")}/{String(story.length).padStart(2, "0")}
               </span>
             </div>
           </div>

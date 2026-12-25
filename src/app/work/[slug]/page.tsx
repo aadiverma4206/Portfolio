@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import { projects } from "@/content/site";
+import { jobs, projects, site } from "@/content/site";
 import { TopBar } from "@/components/chrome/top-bar";
 import { Cover } from "@/components/work/cover";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
@@ -30,7 +30,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
   return (
     <main>
-      <TopBar />
+      <TopBar site={site} />
       <article className="px-5 pt-28 md:px-8 md:pt-32">
         <div className="mx-auto max-w-[1180px]">
           <Link href="/#work" className="press inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink">
@@ -43,7 +43,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
                 {p.kind.toUpperCase()}
                 {p.year ? ` · ${p.year}` : ""}
               </p>
-              <h1 className="mt-4 text-[clamp(52px,8vw,128px)] font-medium leading-[0.9] tracking-[-0.05em]">
+              <h1 className="mt-4 text-[clamp(36px,8vw,128px)] font-medium leading-[0.9] tracking-[-0.05em] sm:text-[clamp(52px,8vw,128px)]">
                 <span className="rise-line">
                   <span style={{ "--delay": "60ms" } as React.CSSProperties}>{p.title}</span>
                 </span>
@@ -60,12 +60,12 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
             </div>
           </ViewTransition>
 
-          <dl className="mt-10 grid grid-cols-2 gap-6 border-y border-ink/10 py-8 md:grid-cols-4">
+          <dl className="mt-10 grid grid-cols-1 gap-6 border-y border-ink/10 py-6 sm:grid-cols-2 md:grid-cols-4 md:py-8">
             <div>
               <dt className="font-mono text-[11px] tracking-[0.2em] text-ink-3">ROLE</dt>
               <dd className="mt-2 text-[15px]">{p.role}</dd>
             </div>
-            <div className="col-span-2 md:col-span-2">
+            <div className="sm:col-span-2">
               <dt className="font-mono text-[11px] tracking-[0.2em] text-ink-3">STACK</dt>
               <dd className="mt-2 flex flex-wrap gap-1.5">
                 {p.stack.map((t) => (
@@ -129,7 +129,7 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </Link>
         </div>
       </article>
-      <Contact />
+      <Contact site={site} jobs={jobs} />
     </main>
   );
 }

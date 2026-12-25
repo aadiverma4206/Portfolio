@@ -2,7 +2,7 @@
 
 import { useRef, type ReactNode } from "react";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { education, type Doodle as DoodleName } from "@/content/site";
+import type { Doodle as DoodleName, EducationItem } from "@/content/site";
 import { Doodle } from "@/components/doodle/doodle";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
 
@@ -13,7 +13,7 @@ import { DrawOnView } from "@/components/doodle/draw-on-view";
 
 const RULE = 56; // px between notebook lines
 
-export function EducationNotebook() {
+export function EducationNotebook({ education }: { education: readonly EducationItem[] }) {
   const degrees = education.filter((e) => e.kind === "degree");
   const certs = education.filter((e) => e.kind === "cert");
 
@@ -21,7 +21,7 @@ export function EducationNotebook() {
     <div className="grid items-start gap-12 lg:grid-cols-[1.45fr_1fr] lg:gap-16">
       {/* Notebook page */}
       <div
-        className="relative overflow-hidden rounded-[6px_22px_22px_6px] bg-[#FBFAF6] pb-10 pl-16 pr-6 pt-14 shadow-[0_1px_0_rgba(0,0,0,.05),0_18px_40px_-24px_rgba(0,0,0,.25)] md:pl-28 md:pr-10"
+        className="relative overflow-hidden rounded-[6px_22px_22px_6px] bg-[#FBFAF6] pb-10 pl-14 pr-5 pt-14 shadow-[0_1px_0_rgba(0,0,0,.05),0_18px_40px_-24px_rgba(0,0,0,.25)] sm:pl-20 sm:pr-7 md:pl-28 md:pr-10"
         style={{
           rotate: "-0.6deg",
           backgroundImage: `repeating-linear-gradient(to bottom, transparent 0, transparent ${RULE - 1}px, rgba(43,59,230,.16) ${RULE - 1}px, rgba(43,59,230,.16) ${RULE}px)`,
@@ -29,28 +29,28 @@ export function EducationNotebook() {
         }}
       >
         {/* punched holes + red margin */}
-        <div aria-hidden className="absolute bottom-0 left-12 top-0 w-px bg-[#E5322B]/35 md:left-20" />
-        <div aria-hidden className="absolute bottom-0 left-[3.2rem] top-0 w-px bg-[#E5322B]/20 md:left-[5.2rem]" />
-        <div aria-hidden className="absolute left-3 top-0 flex h-full flex-col justify-around py-10 md:left-5">
+        <div aria-hidden className="absolute bottom-0 left-10 top-0 w-px bg-[#E5322B]/35 sm:left-14 md:left-20" />
+        <div aria-hidden className="absolute bottom-0 left-[2.7rem] top-0 w-px bg-[#E5322B]/20 sm:left-[3.7rem] md:left-[5.2rem]" />
+        <div aria-hidden className="absolute left-2.5 top-0 flex h-full flex-col justify-around py-10 sm:left-3.5 md:left-5">
           {[0, 1, 2].map((i) => (
-            <span key={i} className="h-5 w-5 rounded-full bg-paper shadow-[inset_0_2px_3px_rgba(0,0,0,.18)]" />
+            <span key={i} className="h-4 w-4 rounded-full bg-paper shadow-[inset_0_2px_3px_rgba(0,0,0,.18)] sm:h-5 sm:w-5" />
           ))}
         </div>
 
-        <p className="font-hand absolute right-6 top-4 text-[20px] text-ink-3 md:right-10">school stuff, neatly filed</p>
+        <p className="font-hand absolute right-5 top-4 text-[18px] text-ink-3 sm:right-6 sm:text-[20px] md:right-10">school stuff, neatly filed</p>
 
         <ol className="relative">
           {degrees.map((d, i) => (
             <NotebookLine key={d.title} index={i}>
-              <span className="font-hand absolute -left-12 top-1 w-10 text-right text-[22px] leading-none text-cobalt md:-left-[4.5rem] md:w-16">
+              <span className="font-hand mb-1 block text-[20px] leading-none text-cobalt sm:absolute sm:-left-[3.8rem] sm:top-1 sm:mb-0 sm:w-14 sm:text-right sm:text-[22px] md:-left-[4.5rem] md:w-16">
                 {d.when.slice(2, 4)}–{d.when.slice(-2)}
               </span>
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-3 sm:gap-4">
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-[clamp(20px,2vw,26px)] font-medium leading-[1.15] tracking-[-0.02em]">{d.title}</h3>
-                  <p className="font-hand mt-1 text-[22px] leading-none text-ink-2">{d.place}</p>
+                  <h3 className="text-[clamp(18px,2vw,26px)] font-medium leading-[1.15] tracking-[-0.02em]">{d.title}</h3>
+                  <p className="font-hand mt-1 text-[20px] leading-none text-ink-2 sm:text-[22px]">{d.place}</p>
                 </div>
-                <span className="relative grid h-14 w-14 shrink-0 place-items-center">
+                <span className="relative grid h-12 w-12 shrink-0 place-items-center sm:h-14 sm:w-14">
                   <DrawOnView
                     className="absolute inset-0 h-full w-full text-cobalt"
                     d="M30 4 C 12 3 3 16 5 30 C 7 46 22 54 36 51 C 50 48 56 34 53 21 C 50 9 38 2 24 6"
@@ -123,19 +123,19 @@ function CertificateCard({ title, place, when, short, index }: { title: string; 
       animate={inView ? { opacity: 1, y: 0, rotate: tilt } : undefined}
       whileHover={reduce ? undefined : { rotate: 0, y: -4 }}
       transition={{ type: "spring", duration: 0.6, bounce: 0.2, delay: inView ? 0.1 + index * 0.15 : 0 }}
-      className="relative rounded-[18px] border border-ink/10 bg-[#FBFAF6] p-6 pr-28 shadow-[0_1px_0_rgba(0,0,0,.04),0_14px_30px_-20px_rgba(0,0,0,.3)]"
+      className="relative rounded-[18px] border border-ink/10 bg-[#FBFAF6] p-5 pr-24 shadow-[0_1px_0_rgba(0,0,0,.04),0_14px_30px_-20px_rgba(0,0,0,.3)] sm:p-6 sm:pr-28"
     >
       {/* inner frame, like a printed certificate */}
       <div aria-hidden className="pointer-events-none absolute inset-2 rounded-[12px] border border-dashed border-ink/15" />
-      <p className="font-mono text-[10px] tracking-[0.25em] text-ink-3">CERTIFICATE · {when.toUpperCase()}</p>
-      <h3 className="mt-2 text-[19px] font-medium leading-snug tracking-[-0.01em]">{title}</h3>
-      <p className="font-hand mt-1 text-[21px] leading-none text-ink-2">{place}</p>
+      <p className="font-mono text-[10px] tracking-[0.22em] text-ink-3 sm:tracking-[0.25em]">CERTIFICATE · {when.toUpperCase()}</p>
+      <h3 className="mt-2 text-[17px] font-medium leading-snug tracking-[-0.01em] sm:text-[19px]">{title}</h3>
+      <p className="font-hand mt-1 text-[19px] leading-none text-ink-2 sm:text-[21px]">{place}</p>
 
       {/* the stamp lands with a little thud */}
       <motion.svg
         viewBox="0 0 100 100"
         aria-hidden
-        className="absolute right-5 top-1/2 h-20 w-20 -translate-y-1/2 text-cobalt"
+        className="absolute right-3.5 top-1/2 h-16 w-16 -translate-y-1/2 text-cobalt sm:right-5 sm:h-20 sm:w-20"
         initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.35, rotate: -24 }}
         animate={inView ? { opacity: 0.9, scale: 1, rotate: index % 2 ? 10 : -8 } : undefined}
         transition={{ type: "spring", duration: 0.45, bounce: 0.35, delay: 0.45 + index * 0.18 }}

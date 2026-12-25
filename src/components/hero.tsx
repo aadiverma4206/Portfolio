@@ -9,7 +9,7 @@ import { TINTS } from "@/components/avatar/parts";
 import { Annotation } from "@/components/doodle/annotation";
 import { useSound } from "@/components/providers/sound";
 import { useLenis } from "@/components/providers/smooth-scroll";
-import { site } from "@/content/site";
+import type { SiteInfo } from "@/content/site";
 
 /*
  * Hero choreography (seen once per visit, so it may breathe):
@@ -18,7 +18,7 @@ import { site } from "@/content/site";
  *   Support   tagline + buttons fade up        420ms / 520ms
  *   Decor     handwritten notes + arrows       after the face is drawn (~1.6s)
  */
-export function Hero() {
+export function Hero({ site }: { site: Pick<SiteInfo, "name" | "role" | "tagline" | "calUrl"> }) {
   const config = useAvatar();
   const [open, setOpen] = useState(false);
   const [intro, setIntro] = useState(true);
@@ -47,7 +47,7 @@ export function Hero() {
           <p className="font-hand fade-in text-[28px] text-cobalt" style={{ "--delay": "60ms" } as CSSProperties}>
             hello there, I&apos;m {site.name}!
           </p>
-          <h1 className="mt-2 text-[clamp(44px,5.3vw,84px)] font-medium lg:whitespace-nowrap leading-[0.94] tracking-[-0.045em]">
+          <h1 className="mt-2 text-[clamp(34px,5.3vw,84px)] font-medium leading-[0.94] tracking-[-0.045em] sm:text-[clamp(44px,5.3vw,84px)] lg:whitespace-nowrap">
             <span className="rise-line">
               <span style={{ "--delay": "120ms" } as CSSProperties}>I doodle ideas,</span>
             </span>
@@ -64,7 +64,7 @@ export function Hero() {
             {site.role}. {site.tagline}
           </p>
           <div
-            className="fade-up mt-9 flex items-center justify-center gap-3 lg:justify-start"
+            className="fade-up mt-9 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
             style={{ "--delay": "520ms" } as CSSProperties}
           >
             <button onClick={() => go("#work")} className="press rounded-full bg-ink px-5 py-3 text-[15px] text-paper hover:bg-ink-2">
