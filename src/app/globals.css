@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ─── Tokens ──────────────────────────────────────────────── */
+:root {
+  --paper: #f6f4ef;
+  --paper-2: #efece4;
+  --paper-3: #e7e3da;
+  --ink: #111111;
+  --ink-2: #3a3a38;
+  --ink-3: #8a877f;
+  --cobalt: #2b3be6;
+  --cobalt-soft: #a9b4f6;
+  --cobalt-wash: #dce3ff;
+
+  /* Emil Kowalski's curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --radius-card: 28px;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-paper-3: var(--paper-3);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-cobalt-wash: var(--cobalt-wash);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-hand: var(--font-hand);
+  --ease-out-strong: var(--ease-out);
+  --ease-in-out-strong: var(--ease-in-out);
+}
+
+/* ─── Base ────────────────────────────────────────────────── */
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--paper);
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--cobalt);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px dashed var(--cobalt);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* Paper grain: a fixed, static noise layer. No animation, so it costs one paint. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.32;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.font-hand {
+  font-family: var(--font-hand), "Comic Sans MS", cursive;
+  letter-spacing: 0;
+}
+
+/* ─── Hand-drawn lines ────────────────────────────────────── */
+/* Strokes that draw themselves: every path uses pathLength="1". */
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw var(--dur, 900ms) var(--ease-in-out) var(--delay, 0ms) both;
+}
+.draw-fill {
+  animation: fill-in 420ms var(--ease-out) var(--delay, 0ms) both;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes fill-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Pressable things feel heard. */
+.press {
+  transition: transform 160ms var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Blur crossfade used for swapping captions. */
+.swap-enter {
+  animation: swap-in 420ms var(--ease-out) both;
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(10px);
+  }
+}
+
+/* Squiggle underline for inline links. */
+.squiggle {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='6' viewBox='0 0 24 6'><path d='M0 3 Q 3 0 6 3 T 12 3 T 18 3 T 24 3' fill='none' stroke='%232b3be6' stroke-width='1.6'/></svg>");
+  background-repeat: repeat-x;
+  background-position: 0 100%;
+  background-size: 24px 6px;
+  padding-bottom: 5px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .squiggle:hover {
+    animation: squiggle 600ms linear infinite;
+  }
+}
+@keyframes squiggle {
+  to {
+    background-position: 24px 100%;
+  }
+}
+
+/* ─── View transitions (React <ViewTransition>) ───────────── */
+::view-transition-group(.morph) {
+  animation-duration: 520ms;
+  animation-timing-function: var(--ease-drawer);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  35% {
+    filter: blur(4px);
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+}
+
+/* ─── Reduced motion: fewer + gentler, not zero ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  .draw {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .swap-enter {
+    animation: fade 200ms ease both;
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Line-by-line rise for headings (one-shot, marketing moment). */
+.rise-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.rise-line > span {
+  display: inline-block;
+  animation: rise 900ms var(--ease-out) var(--delay, 0ms) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(105%) rotate(2deg);
+  }
+}
+.fade-up {
+  animation: fade-up 700ms var(--ease-out) var(--delay, 0ms) both;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.fade-in {
+  animation: fill-in 600ms ease var(--delay, 0ms) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-line > span,
+  .fade-up {
+    animation: fill-in 300ms ease both;
+  }
+}

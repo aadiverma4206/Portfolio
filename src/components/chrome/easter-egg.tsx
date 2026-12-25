@@ -1,0 +1,54 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Doodle } from "@/components/doodle/doodle";
+import { useSound } from "@/components/providers/sound";
+
+/** Type "chai" anywhere (outside inputs) for a little surprise. */
+export function EasterEgg() {
+  const [found, setFound] = useState(false);
+  const { play } = useSound();
+
+  useEffect(() => {
+    let buf = "";
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("input, textarea, [contenteditable]")) return;
+      buf = (buf + e.key.toLowerCase()).slice(-4);
+      if (buf === "chai") {
+        setFound(true);
+        window.dispatchEvent(new CustomEvent("easter:chai"));
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    if (!found) return;
+    play("pop");
+    const id = setTimeout(() => setFound(false), 4200);
+    return () => clearTimeout(id);
+  }, [found, play]);
+
+  return (
+    <AnimatePresence>
+      {found && (
+        <motion.div
+          role="status"
+          initial={{ opacity: 0, y: 16, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 8, transition: { duration: 0.18 } }}
+          transition={{ type: "spring", duration: 0.5, bounce: 0.25 }}
+          className="fixed bottom-24 left-1/2 z-[80] flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-ink py-2.5 pl-2.5 pr-4 text-paper"
+        >
+          <Doodle name="cup" className="h-10 w-10 text-paper" draw />
+          <span className="text-sm">
+            You found the secret chai. <span className="font-hand text-lg text-cobalt-soft">cheers ☺</span>
+          </span>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
