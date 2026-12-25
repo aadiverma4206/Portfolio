@@ -319,14 +319,13 @@ export const education = [
     kind: "degree",
     title: "B.Sc. in Information Technology",
     short: "B.Sc",
-    place: "PRSU, GNSCR · 74.22%",
-    when: "2022 – 2024",
+    place: "PRSU, Govt. Nagarjuna P.G. College of Science Raipur C.G. · 74.22%",
+    when: "2021 – 2024",
   },
   { kind: "cert", title: "Full Stack Development (Work Experience)", short: "1+ YR", place: "Botivate Services LLP", when: "1+ Year" },
   { kind: "cert", title: "Government IT Internship", short: "NIC", place: "NIC Chhattisgarh", when: "6 Months" },
   { kind: "cert", title: "Software Development Internship", short: "INTERN", place: "Adyant Softech", when: "6 Months" },
   { kind: "cert", title: "Flutter Development Certification", short: "FLUTTER", place: "Tutedude, Swayam", when: "Certified" },
-  { kind: "cert", title: "Technical & Programming Certification", short: "SWAYAM", place: "Swayam, Tutedude", when: "Certified" },
 ] as const;
 
 export type StackGroup = {

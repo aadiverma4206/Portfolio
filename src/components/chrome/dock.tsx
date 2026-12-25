@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform, type MotionValue } from "motion/react";
 import { useSound } from "@/components/providers/sound";
 import { useLenis } from "@/components/providers/smooth-scroll";
@@ -25,16 +25,26 @@ export function Dock() {
   const lenisRef = useLenis();
   const pathname = usePathname();
   const router = useRouter();
-  const [tip, setTip] = useState<string | null>(null);
+  const [tipState, setTipState] = useState<{ label: string | null; path: string }>({ label: null, path: pathname });
+  const tip = tipState.path === pathname ? tipState.label : null;
+  const setTip = (label: string | null) => setTipState({ label, path: pathname });
   const warm = useRef(false);
   const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(timer.current);
+      warm.current = false;
+    };
+  }, [pathname]);
 
   const scrollToId = (id: string) => {
     if (pathname !== "/") {
       router.push(`/#${id}`);
       return;
     }
-    const el = document.getElementById(id);
+    const matches = Array.from(document.querySelectorAll<HTMLElement>(`#${CSS.escape(id)}`));
+    const el = matches.find((node) => node.getClientRects().length > 0) ?? matches[0];
     if (!el) return;
     if (lenisRef.current) lenisRef.current.scrollTo(el, { offset: id === "top" ? -200 : -20, duration: 1.4 });
     else el.scrollIntoView({ behavior: "smooth" });
@@ -63,7 +73,7 @@ export function Dock() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-3"
+      className="fixed inset-x-0 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-50 flex justify-center px-2 sm:px-3"
       onPointerLeave={() => {
         window.clearTimeout(timer.current);
         warm.current = false;
@@ -89,6 +99,7 @@ export function Dock() {
               setTip(null);
             }}
             onClick={() => {
+              window.clearTimeout(timer.current);
               setTip(null);
               if (e.target) scrollToId(e.target);
             }}
@@ -98,6 +109,7 @@ export function Dock() {
         <DockItem
           entry={{ key: "sound", label: enabled ? "Sound on" : "Sound off", icon: enabled ? "soundOn" : "soundOff" }}
           onClick={() => {
+            window.clearTimeout(timer.current);
             setTip(null);
             toggle();
           }}
@@ -165,7 +177,9 @@ function DockItem({
 
   const common = {
     onPointerEnter: (e: React.PointerEvent) => onHover(e.pointerType),
-    onFocus: () => onHover("mouse"),
+    onFocus: (e: React.FocusEvent) => {
+      if (e.currentTarget.matches(":focus-visible")) onHover("mouse");
+    },
     onBlur,
     "aria-label": entry.label,
   } as const;

@@ -103,13 +103,13 @@ function Stack({ list }: { list: Project[] }) {
   }, [list]);
 
   return (
-    <div ref={root} className="swap-enter mt-14 flex flex-col gap-[14vh]">
+    <div ref={root} className="swap-enter mt-14 flex flex-col gap-[10vh] md:gap-[14vh]">
       {list.map((p, i) => (
         <div
           key={p.slug}
           data-card
-          className="sticky"
-          style={{ top: `calc(10vh + ${i * 26}px)` } as CSSProperties}
+          className="sticky top-[calc(4.75rem+var(--i)*14px)] md:top-[calc(10vh+var(--i)*26px)]"
+          style={{ "--i": i } as CSSProperties}
         >
           <Card project={p} index={i} />
         </div>
@@ -129,15 +129,15 @@ function Card({ project, index }: { project: Project; index: number }) {
     >
       <div
         data-card-inner
-        className="relative mx-auto flex h-[min(74vh,680px)] origin-top flex-col overflow-hidden rounded-[var(--radius-card)] border border-ink/[0.06] bg-paper p-3 shadow-[0_30px_60px_-30px_rgba(17,17,17,.35)] will-change-transform md:flex-row md:p-4"
+        className="relative mx-auto flex h-auto min-h-[min(74vh,600px)] origin-top flex-col overflow-hidden rounded-[var(--radius-card)] border border-ink/[0.06] bg-paper p-3 shadow-[0_30px_60px_-30px_rgba(17,17,17,.35)] will-change-transform md:h-[min(74vh,680px)] md:flex-row md:p-4"
       >
-        <div className="flex shrink-0 flex-col justify-between p-4 md:w-[34%] md:p-6">
+        <div className="flex shrink-0 flex-col justify-between p-4 md:w-[40%] md:p-6 lg:w-[34%]">
           <div>
             <p className="font-mono text-xs tracking-[0.18em] text-ink-3">
               {String(index + 1).padStart(2, "0")} · {project.kind.toUpperCase()}
               {project.year ? ` · ${project.year}` : ""}
             </p>
-            <h3 className="mt-4 text-[clamp(32px,3.6vw,56px)] font-medium leading-[0.95] tracking-[-0.04em]">{project.title}</h3>
+            <h3 className="mt-4 text-[clamp(28px,3.6vw,56px)] font-medium leading-[0.95] tracking-[-0.04em]">{project.title}</h3>
             <p className="mt-4 max-w-[30ch] text-[16px] leading-relaxed text-ink-2">{project.blurb}</p>
             <ul className="mt-5 flex flex-wrap gap-1.5">
               {project.stack.map((t) => (
@@ -155,7 +155,7 @@ function Card({ project, index }: { project: Project; index: number }) {
           </div>
         </div>
         <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-[20px]">
+          <div className="relative min-h-[220px] flex-1 overflow-hidden rounded-[20px] sm:min-h-[260px] md:min-h-0">
             <Cover
               project={project}
               className="h-full w-full transition-transform duration-500 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.03]"

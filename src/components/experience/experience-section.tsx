@@ -8,7 +8,7 @@ import { DrawOnView } from "@/components/doodle/draw-on-view";
 
 export function ExperienceSection({ jobs }: { jobs: Job[] }) {
   return (
-    <section id="experience" className="px-5 py-32 md:px-8">
+    <section id="experience" className="overflow-x-clip px-5 py-32 md:px-8">
       <div className="mx-auto max-w-[1080px]">
         <div className="flex flex-col items-center text-center">
           <Doodle name="spark" className="h-12 w-12 text-ink" boil />
@@ -87,25 +87,29 @@ function JobRow({ job, flip }: { job: Job; flip: boolean }) {
           ))}
         </ul>
         <div
-          className="relative mt-10 h-[170px] w-full max-w-[440px] origin-center scale-[0.72] sm:h-[210px] sm:scale-100"
+          className="relative mt-10 h-[150px] w-full max-w-[440px] origin-center scale-[0.6] min-[390px]:h-[170px] min-[390px]:scale-[0.72] sm:h-[200px] sm:scale-[0.9] md:h-[170px] md:scale-[0.68] lg:h-[200px] lg:scale-[0.88] xl:h-[210px] xl:scale-100"
           onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
           onPointerLeave={() => setHover(false)}
         >
-          {job.polaroids.map((p, i) => (
-            <motion.figure
-              key={p.caption}
-              initial={false}
-              animate={reduce ? { x: FANNED[i].x, y: FANNED[i].y, rotate: FANNED[i].r } : { x: poses[i].x, y: poses[i].y, rotate: poses[i].r }}
-              transition={{ type: "spring", duration: 0.7, bounce: 0.28, delay: inView && !hover ? [0.06, 0, 0.1][i] : 0 }}
-              className="absolute left-1/2 top-0 -ml-[78px] w-[156px] rounded-[6px] bg-white p-2 pb-0 shadow-[0_14px_30px_-14px_rgba(17,17,17,.45)]"
-              style={{ zIndex: i === 1 ? 3 : i }}
-            >
-              <div className="grid aspect-square place-items-center rounded-[3px]" style={{ background: p.tone }}>
-                <Doodle name={p.doodle} className="h-[62%] w-[62%] text-ink" strokeWidth={2.6} />
-              </div>
-              <figcaption className="font-hand py-1.5 text-center text-[19px] leading-none text-ink-2">{p.caption}</figcaption>
-            </motion.figure>
-          ))}
+          {job.polaroids.map((p, i) => {
+            const pose = poses[i % poses.length];
+            const fanned = FANNED[i % FANNED.length];
+            return (
+              <motion.figure
+                key={p.caption}
+                initial={false}
+                animate={reduce ? { x: fanned.x, y: fanned.y, rotate: fanned.r } : { x: pose.x, y: pose.y, rotate: pose.r }}
+                transition={{ type: "spring", duration: 0.7, bounce: 0.28, delay: inView && !hover ? ([0.06, 0, 0.1][i] ?? 0) : 0 }}
+                className="absolute left-1/2 top-0 -ml-[78px] w-[156px] rounded-[6px] bg-white p-2 pb-0 shadow-[0_14px_30px_-14px_rgba(17,17,17,.45)]"
+                style={{ zIndex: i === 1 ? 3 : i }}
+              >
+                <div className="grid aspect-square place-items-center rounded-[3px]" style={{ background: p.tone }}>
+                  <Doodle name={p.doodle} className="h-[62%] w-[62%] text-ink" strokeWidth={2.6} />
+                </div>
+                <figcaption className="font-hand py-1.5 text-center text-[19px] leading-none text-ink-2">{p.caption}</figcaption>
+              </motion.figure>
+            );
+          })}
         </div>
       </div>
     </li>

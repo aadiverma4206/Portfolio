@@ -1,23 +1,34 @@
 "use client";
 
-import { useState } from "react";
+import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Avatar } from "@/components/avatar/avatar";
 import { useAvatar } from "@/components/avatar/store";
 import { useSound } from "@/components/providers/sound";
-import type { Job, SiteInfo } from "@/content/site";
+import type { SiteInfo } from "@/content/site";
 
-export function Contact({ site, jobs }: { site: Pick<SiteInfo, "name" | "email" | "socials">; jobs: Job[] }) {
+export function Contact({
+  site,
+  children,
+}: {
+  site: Pick<SiteInfo, "name" | "email" | "socials">;
+  children?: ReactNode;
+}) {
   const config = useAvatar();
   const [copied, setCopied] = useState(false);
+  const copyTimer = useRef<number | undefined>(undefined);
   const { play } = useSound();
+
+  useEffect(() => () => window.clearTimeout(copyTimer.current), []);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(site.email);
       setCopied(true);
       play("pop");
-      setTimeout(() => setCopied(false), 1800);
+      window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopied(false), 1800);
     } catch {
       window.location.href = `mailto:${site.email}`;
     }
@@ -69,30 +80,7 @@ export function Contact({ site, jobs }: { site: Pick<SiteInfo, "name" | "email" 
           ))}
         </ul>
 
-        <div className="mt-14 w-full max-w-[960px] border-t border-dashed border-ink/15 pt-10 sm:mt-16 sm:pt-12">
-          <p className="font-mono text-xs tracking-[0.2em] text-ink-3">(WHERE I&apos;VE WORKED)</p>
-          <ul className="mt-6 grid grid-cols-1 gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
-            {jobs.map((job) => (
-              <li
-                key={job.company}
-                className="flex flex-col justify-between rounded-[20px] border border-ink/10 bg-paper-2/60 p-5"
-              >
-                <div>
-                  <p className="font-mono text-[11px] tracking-[0.14em] text-ink-3">
-                    {job.when}
-                    {job.where ? ` · ${job.where}` : ""}
-                  </p>
-                  <h3 className="mt-2 text-[17px] font-medium leading-snug tracking-[-0.01em] text-ink">
-                    {job.company}
-                  </h3>
-                  <p className="font-hand mt-0.5 text-[22px] leading-none text-cobalt">{job.role}</p>
-                  <p className="mt-3 text-[13.5px] leading-relaxed text-ink-2">{job.blurb}</p>
-                </div>
-                <p className="mt-4 font-mono text-[11px] text-ink-3">{job.tags.slice(0, 4).join(" · ")}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {children}
 
         <p className="mt-14 text-[13px] text-ink-3">
           Drawn &amp; built by hand by {site.name} · 2026 ·{" "}

@@ -108,7 +108,7 @@ function sealPath(points = 22, outer = 46, inner = 41) {
   }
   return d.join(" ") + " Z";
 }
-const SEAL = sealPath();
+export const SEAL = sealPath();
 
 function CertificateCard({ title, place, when, short, index }: { title: string; place: string; when: string; short: string; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -164,15 +164,17 @@ export function BeliefNotes({ beliefs }: { beliefs: readonly Belief[] }) {
   const reduce = useReducedMotion();
   return (
     <div className="grid gap-10 md:grid-cols-3 md:gap-8">
-      {beliefs.map((b, i) => (
-        <motion.div
-          key={b.title}
-          initial={reduce ? { opacity: 0 } : { opacity: 0, y: -28, rotate: NOTE_TILT[i] * 2.5 }}
-          whileInView={{ opacity: 1, y: 0, rotate: NOTE_TILT[i] }}
-          whileHover={reduce ? undefined : { rotate: 0, y: -6, scale: 1.02 }}
-          viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ type: "spring", duration: 0.7, bounce: 0.3, delay: 0.08 + i * 0.13 + (i === 1 ? 0.03 : 0) }}
-          className="relative mx-auto aspect-square w-full max-w-[340px] p-8 pt-12"
+      {beliefs.map((b, i) => {
+        const tilt = NOTE_TILT[i % NOTE_TILT.length];
+        return (
+          <motion.div
+            key={b.title}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, y: -28, rotate: tilt * 2.5 }}
+            whileInView={{ opacity: 1, y: 0, rotate: tilt }}
+            whileHover={reduce ? undefined : { rotate: 0, y: -6, scale: 1.02 }}
+            viewport={{ once: true, margin: "-10% 0px" }}
+            transition={{ type: "spring", duration: 0.7, bounce: 0.3, delay: 0.08 + i * 0.13 + (i === 1 ? 0.03 : 0) }}
+          className="relative mx-auto min-h-[280px] w-full max-w-[340px] p-6 pt-10 sm:aspect-square sm:p-8 sm:pt-12 md:aspect-auto md:min-h-[290px] md:p-6 md:pt-10 lg:aspect-square lg:p-8 lg:pt-12"
           style={{
             background: NOTE_TONES[i % NOTE_TONES.length],
             boxShadow: "0 1px 0 rgba(0,0,0,.04), 8px 22px 26px -18px rgba(0,0,0,.35)",
@@ -189,12 +191,13 @@ export function BeliefNotes({ beliefs }: { beliefs: readonly Belief[] }) {
               boxShadow: "inset 0 0 0 1px rgba(0,0,0,.04)",
             }}
           />
-          <Doodle name={b.doodle} className="h-14 w-14 text-ink" strokeWidth={2.6} boil />
-          <h3 className="font-hand mt-5 text-[34px] leading-[0.95] text-ink">{b.title}</h3>
-          <p className="mt-3 text-[16px] leading-relaxed text-ink-2">{b.body}</p>
+          <Doodle name={b.doodle} className="h-12 w-12 text-ink lg:h-14 lg:w-14" strokeWidth={2.6} boil />
+          <h3 className="font-hand mt-4 text-[28px] leading-[0.95] text-ink lg:mt-5 lg:text-[34px]">{b.title}</h3>
+          <p className="mt-2.5 text-[15px] leading-relaxed text-ink-2 lg:mt-3 lg:text-[16px]">{b.body}</p>
           <span className="font-mono absolute bottom-5 right-6 text-[11px] tracking-[0.2em] text-ink/35">0{i + 1}</span>
         </motion.div>
-      ))}
+        );
+      })}
     </div>
   );
 }

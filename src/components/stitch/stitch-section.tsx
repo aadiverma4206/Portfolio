@@ -147,16 +147,37 @@ export function StitchSection({ story }: { story: SiteInfo["stitchStory"] }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const compile = (type: number, src: string) => {
-      const s = gl.createShader(type)!;
+      const s = gl.createShader(type);
+      if (!s) return null;
       gl.shaderSource(s, src);
       gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.error(gl.getShaderInfoLog(s));
+        gl.deleteShader(s);
+        return null;
+      }
       return s;
     };
-    const prog = gl.createProgram()!;
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG));
+    const vert = compile(gl.VERTEX_SHADER, VERT);
+    const frag = compile(gl.FRAGMENT_SHADER, FRAG);
+    const prog = vert && frag ? gl.createProgram() : null;
+    if (!vert || !frag || !prog) {
+      if (vert) gl.deleteShader(vert);
+      if (frag) gl.deleteShader(frag);
+      setFallback(true);
+      return;
+    }
+    gl.attachShader(prog, vert);
+    gl.attachShader(prog, frag);
     gl.linkProgram(prog);
+    gl.deleteShader(vert);
+    gl.deleteShader(frag);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.error(gl.getProgramInfoLog(prog));
+      gl.deleteProgram(prog);
+      setFallback(true);
+      return;
+    }
     gl.useProgram(prog);
 
     const buf = gl.createBuffer();
@@ -202,10 +223,11 @@ export function StitchSection({ story }: { story: SiteInfo["stitchStory"] }) {
     const state = { target: 0, current: 0, reveal: 0, heart: 0, mx: -9999, my: -9999, visible: false, dpr: 1 };
 
     const layout = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      state.dpr = dpr;
       const w = el.clientWidth;
       const h = el.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      state.dpr = dpr;
       el.width = Math.round(w * dpr);
       el.height = Math.round(h * dpr);
       gl.viewport(0, 0, el.width, el.height);
@@ -214,7 +236,7 @@ export function StitchSection({ story }: { story: SiteInfo["stitchStory"] }) {
       const cx = w * 0.5;
       const cy = h * 0.5;
       // snap so the cloth grid lines up with device pixels
-      const cell = Math.round(((size * dpr) / GRID) * 4) / 4;
+      const cell = Math.max(1, Math.round(((size * dpr) / GRID) * 4) / 4);
       gl.uniform1f(u.size, cell * GRID);
       gl.uniform2f(u.center, Math.round(cx * dpr), Math.round(cy * dpr));
     };
@@ -258,9 +280,15 @@ export function StitchSection({ story }: { story: SiteInfo["stitchStory"] }) {
     };
     window.addEventListener("easter:chai", onChai);
 
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      setFallback(true);
+    };
+    el.addEventListener("webglcontextlost", onContextLost);
+
     const start = performance.now();
     const tick = () => {
-      if (!state.visible) return;
+      if (!state.visible || !el.width || !el.height || gl.isContextLost()) return;
       state.current += (state.target - state.current) * (reduce ? 1 : 0.12);
       gl.uniform1f(u.progress, state.current);
       gl.uniform1f(u.reveal, reduce ? 1 : state.reveal);
@@ -279,6 +307,7 @@ export function StitchSection({ story }: { story: SiteInfo["stitchStory"] }) {
       heartTween?.kill();
       ro.disconnect();
       io.disconnect();
+      el.removeEventListener("webglcontextlost", onContextLost);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("easter:chai", onChai);
@@ -295,7 +324,7 @@ export function StitchSection({ story }: { story: SiteInfo["stitchStory"] }) {
   /** Jump to one step of the story: each step owns an equal slice of the pinned scroll. */
   const goTo = (i: number) => {
     const el = section.current;
-    if (!el) return;
+    if (!el || story.length <= 1) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const y = top + (i / (story.length - 1)) * (el.offsetHeight - window.innerHeight);
     if (lenisRef.current) lenisRef.current.scrollTo(y, { duration: 1.1 });
@@ -305,15 +334,15 @@ export function StitchSection({ story }: { story: SiteInfo["stitchStory"] }) {
   return (
     <section ref={section} aria-label="A little about me, in cross-stitch" style={{ height: `${story.length * 100}vh` }} className="relative px-5 md:px-8">
       <div className="sticky top-0 h-dvh">
-        <div className="mx-auto flex h-full max-w-[1240px] flex-col items-center justify-center gap-8 pb-24 pt-20 lg:grid lg:grid-cols-[1.08fr_1fr] lg:gap-10 lg:pb-0 lg:pt-0">
+        <div className="mx-auto flex h-full max-w-[1240px] flex-col items-center justify-center gap-5 pb-24 pt-20 sm:gap-8 lg:grid lg:grid-cols-[1.08fr_1fr] lg:gap-10 lg:pb-0 lg:pt-0">
           {/* Story */}
           <div className="order-2 w-full lg:order-1">
             <p className="font-mono text-xs tracking-[0.2em] text-ink-3">
               {String(active + 1).padStart(2, "0")} / {String(story.length).padStart(2, "0")} · A LITTLE ABOUT ME
             </p>
             <div key={active} className="swap-enter">
-              <h2 className="mt-3 text-[clamp(40px,5.3vw,84px)] font-medium leading-[0.94] tracking-[-0.045em]">{s.title}</h2>
-              <p className="font-hand mt-2 max-w-[26ch] text-[24px] leading-[1.05] text-cobalt md:mt-3 md:text-[30px]">{s.note}</p>
+              <h2 className="mt-2.5 text-[clamp(32px,5.3vw,84px)] font-medium leading-[0.94] tracking-[-0.045em] sm:mt-3 sm:text-[clamp(40px,5.3vw,84px)]">{s.title}</h2>
+              <p className="font-hand mt-2 max-w-[26ch] text-[22px] leading-[1.05] text-cobalt sm:text-[24px] md:mt-3 md:text-[30px]">{s.note}</p>
             </div>
 
             {/* Pattern key: every step of the story, stitched off as you go */}
@@ -344,7 +373,7 @@ export function StitchSection({ story }: { story: SiteInfo["stitchStory"] }) {
           </div>
 
           {/* Stitch card: same size and place as the hero's avatar card */}
-          <div className="relative order-1 w-[min(84vw,46dvh)] lg:order-2 lg:w-full lg:max-w-[440px] lg:justify-self-end">
+          <div className="relative order-1 w-[min(78vw,38dvh)] sm:w-[min(84vw,44dvh)] lg:order-2 lg:w-full lg:max-w-[440px] lg:justify-self-end">
             <Annotation arrow="down-right" className="absolute -left-40 -top-12 hidden xl:flex" arrowClassName="h-14 w-14 mt-5">
               tug the threads
               <br />

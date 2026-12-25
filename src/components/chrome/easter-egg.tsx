@@ -7,17 +7,18 @@ import { useSound } from "@/components/providers/sound";
 
 /** Type "chai" anywhere (outside inputs) for a little surprise. */
 export function EasterEgg() {
-  const [found, setFound] = useState(false);
+  const [count, setCount] = useState(0);
+  const found = count > 0;
   const { play } = useSound();
 
   useEffect(() => {
     let buf = "";
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.closest("input, textarea, [contenteditable]")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
+      if (e.target instanceof Element && e.target.closest("input, textarea, [contenteditable]")) return;
       buf = (buf + e.key.toLowerCase()).slice(-4);
       if (buf === "chai") {
-        setFound(true);
+        setCount((n) => n + 1);
         window.dispatchEvent(new CustomEvent("easter:chai"));
       }
     };
@@ -26,11 +27,11 @@ export function EasterEgg() {
   }, []);
 
   useEffect(() => {
-    if (!found) return;
+    if (!count) return;
     play("pop");
-    const id = setTimeout(() => setFound(false), 4200);
+    const id = setTimeout(() => setCount(0), 4200);
     return () => clearTimeout(id);
-  }, [found, play]);
+  }, [count, play]);
 
   return (
     <AnimatePresence>

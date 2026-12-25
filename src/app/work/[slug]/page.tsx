@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ViewTransition } from "react";
-import { jobs, projects, site } from "@/content/site";
+import { projects, site } from "@/content/site";
 import { TopBar } from "@/components/chrome/top-bar";
 import { Cover } from "@/components/work/cover";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
 import { Contact } from "@/components/contact";
+import { FooterDetails } from "@/components/footer-details";
 
 /** Pages are prerendered per slug; blocking keeps the cover morph in one commit. */
 export const instant = false;
@@ -129,7 +130,9 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
           </Link>
         </div>
       </article>
-      <Contact site={site} jobs={jobs} />
+      <Contact site={site}>
+        <FooterDetails />
+      </Contact>
     </main>
   );
 }

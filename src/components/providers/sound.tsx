@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useRef } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from "react";
 import { createLocalStore } from "@/lib/local-store";
 
 const soundStore = createLocalStore<boolean>("sound:v1", false);
@@ -28,27 +28,32 @@ const jitter = (amount: number) => 1 + (Math.random() * 2 - 1) * amount;
 
 type Engine = { ac: AudioContext; master: GainNode; noise: AudioBuffer };
 
-function createEngine(): Engine {
-  const ac = new AudioContext();
-  const master = ac.createGain();
-  master.gain.value = 0.9;
-  const warm = ac.createBiquadFilter();
-  warm.type = "lowpass";
-  warm.frequency.value = 7000;
-  const comp = ac.createDynamicsCompressor();
-  comp.threshold.value = -18;
-  comp.ratio.value = 3;
-  master.connect(warm).connect(comp).connect(ac.destination);
+function createEngine(): Engine | null {
+  if (typeof AudioContext === "undefined") return null;
+  try {
+    const ac = new AudioContext();
+    const master = ac.createGain();
+    master.gain.value = 0.9;
+    const warm = ac.createBiquadFilter();
+    warm.type = "lowpass";
+    warm.frequency.value = 7000;
+    const comp = ac.createDynamicsCompressor();
+    comp.threshold.value = -18;
+    comp.ratio.value = 3;
+    master.connect(warm).connect(comp).connect(ac.destination);
 
-  // One shared second of "paper" noise: soft hiss with sparse crackles.
-  const noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
-  const d = noise.getChannelData(0);
-  for (let i = 0; i < d.length; i++) {
-    const hiss = (Math.random() * 2 - 1) * 0.5;
-    const crackle = Math.random() < 0.004 ? (Math.random() * 2 - 1) * 1.6 : 0;
-    d[i] = hiss + crackle;
+    // One shared second of "paper" noise: soft hiss with sparse crackles.
+    const noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+    const d = noise.getChannelData(0);
+    for (let i = 0; i < d.length; i++) {
+      const hiss = (Math.random() * 2 - 1) * 0.5;
+      const crackle = Math.random() < 0.004 ? (Math.random() * 2 - 1) * 1.6 : 0;
+      d[i] = hiss + crackle;
+    }
+    return { ac, master, noise };
+  } catch {
+    return null;
   }
-  return { ac, master, noise };
 }
 
 /** Attack/decay envelope on a fresh gain node. */
@@ -121,12 +126,21 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   const engine = useRef<Engine | null>(null);
   const last = useRef(0);
 
+  useEffect(() => {
+    return () => {
+      const ac = engine.current?.ac;
+      engine.current = null;
+      if (ac && ac.state !== "closed") void ac.close().catch(() => {});
+    };
+  }, []);
+
   const fire = useCallback((name: SoundName) => {
     const now = performance.now();
     if (now - last.current < 45) return; // never machine-gun
     last.current = now;
     engine.current ??= createEngine();
-    if (engine.current.ac.state === "suspended") void engine.current.ac.resume();
+    if (!engine.current) return;
+    if (engine.current.ac.state === "suspended") void engine.current.ac.resume().catch(() => {});
     synth(engine.current, name);
   }, []);
 

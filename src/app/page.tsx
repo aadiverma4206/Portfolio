@@ -6,6 +6,7 @@ import { ExperienceSection } from "@/components/experience/experience-section";
 import { StackSection } from "@/components/stack-section";
 import { Guestbook } from "@/components/guestbook";
 import { Contact } from "@/components/contact";
+import { FooterDetails } from "@/components/footer-details";
 
 import { jobs, projects, site, stack } from "@/content/site";
 
@@ -19,7 +20,9 @@ export default function Home() {
       <ExperienceSection jobs={jobs} />
       <StackSection stack={stack} />
       <Guestbook />
-      <Contact site={site} jobs={jobs} />
+      <Contact site={site}>
+        <FooterDetails />
+      </Contact>
     </main>
   );
 }

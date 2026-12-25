@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useMedia } from "@/lib/use-media";
 import { motion, useMotionValue, useSpring } from "motion/react";
 
@@ -13,7 +14,9 @@ export function Cursor() {
   const fine = useMedia("(hover: hover) and (pointer: fine)");
   const reduce = useMedia("(prefers-reduced-motion: reduce)");
   const enabled = fine && !reduce;
-  const [label, setLabel] = useState<string | null>(null);
+  const pathname = usePathname();
+  const [cursor, setCursor] = useState<{ text: string | null; path: string }>({ text: null, path: pathname });
+  const label = cursor.path === pathname ? cursor.text : null;
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
   const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.5 });
@@ -24,12 +27,23 @@ export function Cursor() {
     const move = (e: PointerEvent) => {
       x.set(e.clientX);
       y.set(e.clientY);
-      const t = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-cursor]");
-      setLabel(t?.dataset.cursor ?? null);
+      const t = (e.target as Element | null)?.closest?.<HTMLElement>("[data-cursor]");
+      setCursor({ text: t?.dataset.cursor ?? null, path: pathname });
+    };
+    const leave = () => {
+      setCursor({ text: null, path: pathname });
+      x.set(-100);
+      y.set(-100);
     };
     window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
-  }, [enabled, x, y]);
+    document.addEventListener("pointerleave", leave);
+    window.addEventListener("blur", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerleave", leave);
+      window.removeEventListener("blur", leave);
+    };
+  }, [enabled, pathname, x, y]);
 
   if (!enabled) return null;
   return (

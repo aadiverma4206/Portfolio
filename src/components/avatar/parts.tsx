@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useId, type CSSProperties, type ReactNode } from "react";
 
 /*
  * The avatar is drawn on a 400×420 board. Coordinates below are hand-placed;
@@ -209,7 +209,8 @@ export function HairBack({ id, draw, delay = 0 }: { id: HeadId } & DrawProps) {
 
 export function HairFront({ id, draw, delay = 0 }: { id: HeadId } & DrawProps) {
   const h: Hair = HAIR[id];
-  const clip = `fringe-${id}`;
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const clip = `fringe-${id}-${uid}`;
   return (
     <g>
       <clipPath id={clip}>
@@ -225,6 +226,30 @@ export function HairFront({ id, draw, delay = 0 }: { id: HeadId } & DrawProps) {
 /* ─── BODY ───────────────────────────────────────────────── */
 export const TORSO =
   "M26 470 C34 380 80 322 152 306 L186 298 L230 298 L264 306 C334 322 382 380 390 470 Z";
+
+function StripesBody({ tint, p }: { tint: string; p: DrawProps }) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const clipId = `torso-clip-${uid}`;
+  return (
+    <>
+      <Ink d={TORSO} fill={tint} stroke={null} {...p} />
+      <clipPath id={clipId}>
+        <path d={TORSO} />
+      </clipPath>
+      <g clipPath={`url(#${clipId})`}>
+        <Ink
+          d="M0 336 H400 M0 360 H400 M0 384 H400 M0 408 H400"
+          stroke="#2B3BE6"
+          width={7}
+          {...p}
+          delay={(p.delay ?? 0) + 200}
+        />
+      </g>
+      <Ink d={TORSO} {...p} />
+      <Ink d="M184 300 C190 322 226 322 232 300" {...p} delay={(p.delay ?? 0) + 260} />
+    </>
+  );
+}
 
 const BODY: Record<string, (tint: string, p: DrawProps) => ReactNode> = {
   blazer: (tint, p) => (
@@ -262,25 +287,7 @@ const BODY: Record<string, (tint: string, p: DrawProps) => ReactNode> = {
       <Ink d="M146 470 C150 394 268 394 272 470" {...p} delay={(p.delay ?? 0) + 320} />
     </>
   ),
-  stripes: (tint, p) => (
-    <>
-      <Ink d={TORSO} fill={tint} stroke={null} {...p} />
-      <clipPath id="torso-clip">
-        <path d={TORSO} />
-      </clipPath>
-      <g clipPath="url(#torso-clip)">
-        <Ink
-          d="M0 336 H400 M0 360 H400 M0 384 H400 M0 408 H400"
-          stroke="#2B3BE6"
-          width={7}
-          {...p}
-          delay={(p.delay ?? 0) + 200}
-        />
-      </g>
-      <Ink d={TORSO} {...p} />
-      <Ink d="M184 300 C190 322 226 322 232 300" {...p} delay={(p.delay ?? 0) + 260} />
-    </>
-  ),
+  stripes: (tint, p) => <StripesBody tint={tint} p={p} />,
 };
 
 export type BodyId = keyof typeof BODY;

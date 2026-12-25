@@ -98,7 +98,7 @@ export function AvatarBuilder({ config, onDone }: { config: AvatarConfig; onDone
         </div>
 
         {/* Rails */}
-        <div className="flex min-w-0 flex-col">
+        <div className="relative flex min-w-0 flex-col">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div role="tablist" aria-label="Avatar parts" className="flex flex-wrap gap-1 text-[16px]">
               {TABS.map((t) => (

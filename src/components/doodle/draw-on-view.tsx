@@ -19,6 +19,7 @@ export function DrawOnView({
   const ref = useRef<SVGSVGElement>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
+    if (seen || !ref.current) return;
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -28,9 +29,9 @@ export function DrawOnView({
       },
       { rootMargin: "0px 0px -15% 0px" },
     );
-    io.observe(ref.current!);
+    io.observe(ref.current);
     return () => io.disconnect();
-  }, []);
+  }, [seen]);
   return (
     <svg ref={ref} viewBox={viewBox} className={className} aria-hidden fill="none" preserveAspectRatio="none">
       <path

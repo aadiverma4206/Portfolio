@@ -33,17 +33,18 @@ export function Hero({ site }: { site: Pick<SiteInfo, "name" | "role" | "tagline
   }, []);
 
   const go = (hash: string) => {
-    const el = document.querySelector(hash) as HTMLElement | null;
+    const matches = Array.from(document.querySelectorAll<HTMLElement>(hash));
+    const el = matches.find((node) => node.getClientRects().length > 0) ?? matches[0];
     if (!el) return;
     if (lenisRef.current) lenisRef.current.scrollTo(el, { offset: -20, duration: 1.4 });
     else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
   };
 
   return (
-    <section id="top" className="relative px-5 pb-24 pt-28 md:px-8 lg:min-h-dvh lg:pt-0">
+    <section id="top" className="relative overflow-x-clip px-5 pb-24 pt-28 md:px-8 lg:min-h-dvh lg:pt-0">
       <div className="mx-auto grid max-w-[1240px] items-center gap-14 lg:min-h-dvh lg:grid-cols-[1.08fr_1fr] lg:gap-10">
         {/* Copy */}
-        <div className="text-center lg:text-left">
+        <div className="min-w-0 text-center lg:text-left">
           <p className="font-hand fade-in text-[28px] text-cobalt" style={{ "--delay": "60ms" } as CSSProperties}>
             hello there, I&apos;m {site.name}!
           </p>
@@ -72,8 +73,8 @@ export function Hero({ site }: { site: Pick<SiteInfo, "name" | "role" | "tagline
             </button>
             <a
               href={site.calUrl}
-              target="_blank"
-              rel="noreferrer"
+              target={site.calUrl.startsWith("mailto:") ? undefined : "_blank"}
+              rel={site.calUrl.startsWith("mailto:") ? undefined : "noreferrer"}
               className="press rounded-full border border-ink/15 px-5 py-3 text-[15px] hover:border-ink/40"
             >
               Book a call ↗

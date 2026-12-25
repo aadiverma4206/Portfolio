@@ -150,6 +150,9 @@ body {
 }
 
 /* ─── View transitions (React <ViewTransition>) ───────────── */
+::view-transition {
+  pointer-events: none;
+}
 ::view-transition-group(.morph) {
   animation-duration: 520ms;
   animation-timing-function: var(--ease-drawer);
@@ -175,6 +178,15 @@ body {
   }
   .swap-enter {
     animation: fade 200ms ease both;
+  }
+  .squiggle:hover {
+    animation: none;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
   @keyframes fade {
     from {

@@ -13,7 +13,22 @@ const SAMPLES: { doodle: DoodleName; by: string }[] = [
 ];
 
 type Note = { id: string; src: string; tilt: number };
-const noteStore = createLocalStore<Note[]>("guestbook:v1", []);
+const isNoteList = (v: unknown): v is Note[] =>
+  Array.isArray(v) &&
+  v.every(
+    (n) =>
+      n &&
+      typeof n === "object" &&
+      typeof (n as Note).id === "string" &&
+      typeof (n as Note).src === "string" &&
+      typeof (n as Note).tilt === "number",
+  );
+const noteStore = createLocalStore<Note[]>("guestbook:v1", [], isNoteList);
+
+const uid = () =>
+  typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+    ? crypto.randomUUID()
+    : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 /**
  * Leave-a-doodle. Notes are kept in this browser (localStorage) only;
@@ -22,6 +37,7 @@ const noteStore = createLocalStore<Note[]>("guestbook:v1", []);
 export function Guestbook() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const drawing = useRef(false);
+  const activePointer = useRef<number | null>(null);
   const last = useRef<{ x: number; y: number } | null>(null);
   const [color, setColor] = useState("#111111");
   const [dirty, setDirty] = useState(false);
@@ -30,17 +46,20 @@ export function Guestbook() {
   const { play } = useSound();
 
   const syncCanvas = (c: HTMLCanvasElement) => {
+    if (!c.clientWidth || !c.clientHeight) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    c.width = c.clientWidth * dpr;
-    c.height = c.clientHeight * dpr;
-    const ctx = c.getContext("2d")!;
+    c.width = Math.round(c.clientWidth * dpr);
+    c.height = Math.round(c.clientHeight * dpr);
+    const ctx = c.getContext("2d");
+    if (!ctx) return;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
   };
 
   useEffect(() => {
-    const c = canvas.current!;
+    const c = canvas.current;
+    if (!c) return;
     const onResize = () => {
       if (!dirtyRef.current) syncCanvas(c);
     };
@@ -56,16 +75,27 @@ export function Guestbook() {
   };
 
   const down = (e: React.PointerEvent) => {
-    if (drawing.current) return; // ignore extra fingers
-    canvas.current!.setPointerCapture(e.pointerId);
+    if (drawing.current || !canvas.current) return; // ignore extra fingers
+    canvas.current.setPointerCapture(e.pointerId);
+    activePointer.current = e.pointerId;
     drawing.current = true;
-    last.current = pos(e);
+    const p = pos(e);
+    last.current = p;
     dirtyRef.current = true;
     setDirty(true);
+    const ctx = canvas.current.getContext("2d");
+    if (ctx) {
+      const r = (3.2 + Math.min(2, (e.pressure || 0.5) * 2)) / 2;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
   };
   const move = (e: React.PointerEvent) => {
-    if (!drawing.current || !last.current) return;
-    const ctx = canvas.current!.getContext("2d")!;
+    if (!drawing.current || activePointer.current !== e.pointerId || !last.current || !canvas.current) return;
+    const ctx = canvas.current.getContext("2d");
+    if (!ctx) return;
     const p = pos(e);
     const mid = { x: (last.current.x + p.x) / 2, y: (last.current.y + p.y) / 2 };
     ctx.strokeStyle = color;
@@ -77,22 +107,25 @@ export function Guestbook() {
     ctx.stroke();
     last.current = p;
   };
-  const up = () => {
+  const up = (e: React.PointerEvent) => {
+    if (activePointer.current !== e.pointerId) return;
     drawing.current = false;
+    activePointer.current = null;
     last.current = null;
   };
 
   const clear = () => {
-    const c = canvas.current!;
-    c.getContext("2d")!.clearRect(0, 0, c.width, c.height);
+    const c = canvas.current;
+    if (!c) return;
+    c.getContext("2d")?.clearRect(0, 0, c.width, c.height);
     dirtyRef.current = false;
     syncCanvas(c);
     setDirty(false);
   };
 
   const pin = () => {
-    if (!dirty) return;
-    const note: Note = { id: crypto.randomUUID(), src: canvas.current!.toDataURL("image/png"), tilt: Math.random() * 10 - 5 };
+    if (!dirty || !canvas.current) return;
+    const note: Note = { id: uid(), src: canvas.current.toDataURL("image/png"), tilt: Math.random() * 10 - 5 };
     noteStore.set((prev) => [note, ...prev].slice(0, 9));
     clear();
     play("pop");
@@ -100,7 +133,7 @@ export function Guestbook() {
 
   return (
     <section id="guestbook" className="px-5 py-28 md:px-8">
-      <div className="mx-auto grid max-w-[1100px] gap-12 md:grid-cols-[minmax(0,420px)_1fr] md:gap-16">
+      <div className="mx-auto grid max-w-[1100px] gap-12 md:grid-cols-[minmax(0,340px)_1fr] md:gap-10 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-16">
         <div>
           <p className="font-mono text-xs tracking-[0.2em] text-ink-3">(GUESTBOOK)</p>
           <h2 className="mt-3 text-[clamp(34px,4vw,56px)] font-medium leading-[0.95] tracking-[-0.04em]">Leave a doodle.</h2>
@@ -148,7 +181,7 @@ export function Guestbook() {
         </div>
 
         {/* The wall */}
-        <ul className="grid grid-cols-2 content-start gap-3.5 sm:grid-cols-3 sm:gap-5">
+        <ul className="grid grid-cols-2 content-start gap-3.5 sm:grid-cols-3 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence initial={false}>
             {notes.map((n) => (
               <motion.li

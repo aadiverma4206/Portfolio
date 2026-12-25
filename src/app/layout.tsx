@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}, ${site.role}`, template: `%s · ${site.name}` },
   description: site.tagline,
+  other: {
+    "darkreader-lock": "true",
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#F6F4EF" };

@@ -3,11 +3,12 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { TopBar } from "@/components/chrome/top-bar";
 import { Contact } from "@/components/contact";
+import { FooterDetails } from "@/components/footer-details";
 import { AboutPortrait } from "@/components/about-portrait";
 import { Annotation } from "@/components/doodle/annotation";
 import { Doodle } from "@/components/doodle/doodle";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
-import { education, jobs, site, stack } from "@/content/site";
+import { education, site, stack } from "@/content/site";
 import { BeliefNotes, EducationNotebook } from "@/components/about-notes";
 
 export const metadata: Metadata = { title: "About", description: `About ${site.name}` };
@@ -55,7 +56,12 @@ export default function About() {
               </p>
             </div>
             <div className="fade-up mt-8 flex flex-wrap gap-3 sm:mt-9" style={{ "--delay": "480ms" } as CSSProperties}>
-              <a href={site.calUrl} target="_blank" rel="noreferrer" className="press rounded-full bg-ink px-5 py-3 text-[15px] text-paper hover:bg-ink-2">
+              <a
+                href={site.calUrl}
+                target={site.calUrl.startsWith("mailto:") ? undefined : "_blank"}
+                rel={site.calUrl.startsWith("mailto:") ? undefined : "noreferrer"}
+                className="press rounded-full bg-ink px-5 py-3 text-[15px] text-paper hover:bg-ink-2"
+              >
                 Book a call ↗
               </a>
               <Link href="/#work" className="press rounded-full border border-ink/15 px-5 py-3 text-[15px] hover:border-ink/40">
@@ -139,7 +145,9 @@ export default function About() {
           <BeliefNotes beliefs={BELIEFS} />
         </div>
       </section>
-      <Contact site={site} jobs={jobs} />
+      <Contact site={site}>
+        <FooterDetails />
+      </Contact>
     </main>
   );
 }
