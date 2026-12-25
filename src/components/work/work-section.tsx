@@ -155,10 +155,10 @@ function Card({ project, index }: { project: Project; index: number }) {
           </div>
         </div>
         <ViewTransition name={`cover-${project.slug}`} share="morph" default="none">
-          <div className="relative min-h-[220px] flex-1 overflow-hidden rounded-[20px] sm:min-h-[260px] md:min-h-0">
+          <div className="relative grid min-h-[220px] flex-1 overflow-hidden rounded-[20px] sm:min-h-[260px] md:min-h-0">
             <Cover
               project={project}
-              className="h-full w-full transition-transform duration-500 ease-[var(--ease-out)] [@media(hover:hover)]:group-hover:scale-[1.03]"
+              className="h-full min-h-[220px] w-full transition-transform duration-500 ease-[var(--ease-out)] sm:min-h-[260px] md:min-h-0 [@media(hover:hover)]:group-hover:scale-[1.03]"
             />
           </div>
         </ViewTransition>
