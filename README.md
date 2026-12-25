@@ -1,4 +1,4 @@
-# jatin. portfolio
+# Aditya. portfolio
 
 A hand-drawn, minimal portfolio: paper, ink and one cobalt thread.
 
