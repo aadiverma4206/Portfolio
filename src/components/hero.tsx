@@ -7,6 +7,7 @@ import { AvatarBuilder } from "@/components/avatar/builder";
 import { useAvatar, setAvatar } from "@/components/avatar/store";
 import { TINTS } from "@/components/avatar/parts";
 import { Annotation } from "@/components/doodle/annotation";
+import { Icon } from "@/components/doodle/icon";
 import { useSound } from "@/components/providers/sound";
 import { useLenis } from "@/components/providers/smooth-scroll";
 import type { SiteInfo } from "@/content/site";
@@ -75,9 +76,11 @@ export function Hero({ site }: { site: Pick<SiteInfo, "name" | "role" | "tagline
               href={site.calUrl}
               target={site.calUrl.startsWith("mailto:") ? undefined : "_blank"}
               rel={site.calUrl.startsWith("mailto:") ? undefined : "noreferrer"}
-              className="press rounded-full border border-ink/15 px-5 py-3 text-[15px] hover:border-ink/40"
+              className="press inline-flex items-center gap-2 rounded-full border border-ink/15 px-5 py-3 text-[15px] hover:border-ink/40"
             >
-              Book a call ↗
+              <Icon name="calendar" className="h-4 w-4 text-ink-2" />
+              Book a call
+              <Icon name="arrow-up-right" className="h-4 w-4 text-ink-3" />
             </a>
           </div>
         </div>
@@ -111,7 +114,7 @@ export function Hero({ site }: { site: Pick<SiteInfo, "name" | "role" | "tagline
               }}
               className="press absolute bottom-4 right-4 grid h-12 w-12 place-items-center rounded-full bg-paper shadow-[0_1px_0_rgba(0,0,0,.06),0_8px_24px_-8px_rgba(0,0,0,.18)]"
             >
-              <PaletteIcon />
+              <Icon name="palette" className="h-6 w-6" strokeWidth={1.8} />
             </button>
           </div>
 
@@ -126,9 +129,7 @@ export function Hero({ site }: { site: Pick<SiteInfo, "name" | "role" | "tagline
               aria-expanded={open}
               className="press mx-auto mt-3 flex items-center gap-2 rounded-full px-4 py-2 text-[15px] text-ink-2 hover:text-ink"
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden fill="none">
-                <path d="M4 20 L6 14 L16 4 L20 8 L10 18 Z M14 6 L18 10" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-              </svg>
+              <Icon name="pencil" className="h-4 w-4" strokeWidth={1.8} />
               {open ? "Close the wardrobe" : "Dress me up"}
             </button>
             {!open && (
@@ -176,18 +177,3 @@ export function Hero({ site }: { site: Pick<SiteInfo, "name" | "role" | "tagline
   );
 }
 
-function PaletteIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden fill="none">
-      <path
-        d="M12 3.5c-4.9 0-8.5 3.6-8.5 8 0 4.3 3.4 8.5 7.6 8.5 1.6 0 2-1 1.6-2.2-.5-1.4.3-2.6 1.8-2.6h2.2c2.4 0 4.3-1.6 4.3-4.2 0-4.1-4-7.5-9-7.5Z"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinejoin="round"
-      />
-      <circle cx="8" cy="10.5" r="1.3" fill="currentColor" />
-      <circle cx="11.5" cy="7.5" r="1.3" fill="currentColor" />
-      <circle cx="15.5" cy="8.5" r="1.3" fill="#2B3BE6" />
-    </svg>
-  );
-}

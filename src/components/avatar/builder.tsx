@@ -6,6 +6,7 @@ import { Avatar, DEFAULT_AVATAR } from "./avatar";
 import { BODIES, GLASSES_IDS, HEADS, ITEM_IDS, TINTS, type AvatarConfig } from "./parts";
 import { setAvatar } from "./store";
 import { useSound } from "@/components/providers/sound";
+import { Icon } from "@/components/doodle/icon";
 
 const TABS = [
   { id: "head", label: "Hair", note: "pick a do", options: HEADS, viewBox: "90 20 240 250" },
@@ -81,16 +82,18 @@ export function AvatarBuilder({ config, onDone }: { config: AvatarConfig; onDone
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <button onClick={surprise} className="press flex-1 rounded-full bg-ink px-4 py-2.5 text-[14px] text-paper hover:bg-ink-2">
-                ⚄ Surprise me
+              <button onClick={surprise} className="press inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-ink px-4 py-2.5 text-[14px] text-paper hover:bg-ink-2">
+                <Icon name="dice" className="h-4 w-4" />
+                Surprise me
               </button>
               <button
                 onClick={() => {
                   setAvatar(DEFAULT_AVATAR);
                   play("tick");
                 }}
-                className="press rounded-full border border-ink/15 px-4 py-2.5 text-[14px] hover:border-ink/40"
+                className="press inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-4 py-2.5 text-[14px] hover:border-ink/40"
               >
+                <Icon name="rotate-ccw" className="h-3.5 w-3.5" />
                 Reset
               </button>
             </div>
@@ -127,8 +130,9 @@ export function AvatarBuilder({ config, onDone }: { config: AvatarConfig; onDone
                 </button>
               ))}
             </div>
-            <button onClick={onDone} className="press font-hand rounded-full px-3 py-1 text-[22px] text-cobalt hover:text-ink">
-              done, looking good ✓
+            <button onClick={onDone} className="press font-hand inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[22px] text-cobalt hover:text-ink">
+              done, looking good
+              <Icon name="check" className="h-4 w-4" strokeWidth={2.4} />
             </button>
           </div>
 
@@ -178,9 +182,7 @@ export function AvatarBuilder({ config, onDone }: { config: AvatarConfig; onDone
                         className="absolute right-2 top-2 grid h-6 w-6 place-items-center rounded-full bg-cobalt text-paper"
                         transition={{ type: "spring", duration: 0.3, bounce: 0.2 }}
                       >
-                        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" aria-hidden>
-                          <path d="M5 12.5 L10 17 L19 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-                        </svg>
+                        <Icon name="check" className="h-3.5 w-3.5" strokeWidth={3} />
                       </motion.span>
                     )}
                   </motion.button>

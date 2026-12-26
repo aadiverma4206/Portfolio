@@ -6,6 +6,7 @@ import { projects, site } from "@/content/site";
 import { TopBar } from "@/components/chrome/top-bar";
 import { Cover } from "@/components/work/cover";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
+import { Icon } from "@/components/doodle/icon";
 import { Contact } from "@/components/contact";
 import { FooterDetails } from "@/components/footer-details";
 
@@ -35,7 +36,8 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
       <article className="px-5 pt-28 md:px-8 md:pt-32">
         <div className="mx-auto max-w-[1180px]">
           <Link href="/#work" className="press inline-flex items-center gap-2 text-sm text-ink-2 hover:text-ink">
-            <span aria-hidden>←</span> All work
+            <Icon name="arrow-left" className="h-4 w-4" />
+            All work
           </Link>
 
           <header className="mt-10 grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-end">
@@ -80,13 +82,17 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
               <dt className="font-mono text-[11px] tracking-[0.2em] text-ink-3">LINKS</dt>
               <dd className="mt-2 flex flex-col gap-1 text-[15px]">
                 {p.live && (
-                  <a href={p.live} target="_blank" rel="noreferrer" className="squiggle w-fit">
-                    Live site ↗
+                  <a href={p.live} target="_blank" rel="noreferrer" className="squiggle inline-flex w-fit items-center gap-1.5">
+                    <Icon name="globe" className="h-4 w-4 text-ink-2" />
+                    Live site
+                    <Icon name="arrow-up-right" className="h-3.5 w-3.5 text-ink-3" />
                   </a>
                 )}
                 {p.github && (
-                  <a href={p.github} target="_blank" rel="noreferrer" className="squiggle w-fit">
-                    Code on GitHub ↗
+                  <a href={p.github} target="_blank" rel="noreferrer" className="squiggle inline-flex w-fit items-center gap-1.5">
+                    <Icon name="github" className="h-4 w-4 text-ink-2" />
+                    Code on GitHub
+                    <Icon name="arrow-up-right" className="h-3.5 w-3.5 text-ink-3" />
                   </a>
                 )}
               </dd>
@@ -115,11 +121,14 @@ export default async function CaseStudy({ params }: PageProps<"/work/[slug]">) {
 
           <Link
             href={`/work/${next.slug}`}
-            data-cursor="next case ↗"
+            data-cursor="next case"
             className="group mt-32 grid items-center gap-6 rounded-[var(--radius-card)] bg-paper-2 p-4 md:grid-cols-[1fr_280px] md:p-6"
           >
             <div className="p-2 md:p-4">
-              <p className="font-hand text-[24px] text-cobalt">next up →</p>
+              <p className="font-hand inline-flex items-center gap-1.5 text-[24px] text-cobalt">
+                next up
+                <Icon name="arrow-right" className="h-4 w-4 transition-transform duration-200 ease-[var(--ease-out)] group-hover:translate-x-1" strokeWidth={2.2} />
+              </p>
               <p className="mt-1 text-[clamp(36px,5vw,72px)] font-medium leading-none tracking-[-0.045em]">{next.title}</p>
             </div>
             <ViewTransition name={`cover-${next.slug}`} share="morph" default="none">

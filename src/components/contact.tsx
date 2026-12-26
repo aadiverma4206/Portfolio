@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Avatar } from "@/components/avatar/avatar";
 import { useAvatar } from "@/components/avatar/store";
+import { Icon, socialIconName } from "@/components/doodle/icon";
 import { useSound } from "@/components/providers/sound";
 import type { SiteInfo } from "@/content/site";
 
@@ -48,8 +49,9 @@ export function Contact({
           <button
             onClick={copy}
             data-cursor="copy"
-            className="press relative max-w-full rounded-full bg-ink px-6 py-3.5 text-[16px] text-paper hover:bg-ink-2"
+            className="press relative inline-flex max-w-full items-center gap-2.5 rounded-full bg-ink px-6 py-3.5 text-[16px] text-paper hover:bg-ink-2"
           >
+            <Icon name={copied ? "check" : "copy"} className="h-4 w-4 text-paper/80" />
             <span className="break-all">{site.email}</span>
             <AnimatePresence>
               {copied && (
@@ -58,22 +60,25 @@ export function Contact({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, transition: { duration: 0.15 } }}
                   transition={{ type: "spring", duration: 0.35, bounce: 0.2 }}
-                  className="font-hand absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap text-[24px] text-cobalt"
+                  className="font-hand absolute -top-10 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 whitespace-nowrap text-[24px] text-cobalt"
                 >
-                  copied! ✓
+                  copied!
+                  <Icon name="check" className="h-4 w-4" strokeWidth={2.5} />
                 </motion.span>
               )}
             </AnimatePresence>
           </button>
-          <a href={`mailto:${site.email}`} className="press rounded-full border border-ink/15 px-6 py-3.5 text-[16px] hover:border-ink/40">
+          <a href={`mailto:${site.email}`} className="press inline-flex items-center gap-2 rounded-full border border-ink/15 px-6 py-3.5 text-[16px] hover:border-ink/40">
+            <Icon name="mail" className="h-4 w-4 text-ink-2" />
             Open mail app
           </a>
         </div>
 
-        <ul className="mt-14 flex flex-wrap justify-center gap-x-8 gap-y-3 text-[15px]">
+        <ul className="mt-14 flex flex-wrap justify-center gap-x-7 gap-y-3 text-[15px]">
           {site.socials.map((s) => (
             <li key={s.label}>
-              <a href={s.href} target="_blank" rel="noreferrer" className="squiggle">
+              <a href={s.href} target="_blank" rel="noreferrer" className="squiggle inline-flex items-center gap-1.5">
+                <Icon name={socialIconName(s.label)} className="h-4 w-4 text-ink-2" strokeWidth={1.8} />
                 {s.label}
               </a>
             </li>

@@ -5,6 +5,7 @@ import { useId, useRef } from "react";
 import type { EducationItem, Job } from "@/content/site";
 import { Doodle } from "@/components/doodle/doodle";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
+import { Icon } from "@/components/doodle/icon";
 import { SEAL } from "@/components/about-notes";
 import { BOX } from "@/components/stack-section";
 import { useSound } from "@/components/providers/sound";
@@ -300,15 +301,7 @@ export function FooterShowcase({
                   onPointerEnter={(e) => e.pointerType === "mouse" && play("tick")}
                   className="group flex items-start gap-2 rounded-lg px-1 py-0.5 transition-colors duration-150 hover:bg-[#D39E60]/25 sm:px-1.5"
                 >
-                  <svg viewBox="0 0 20 20" className="mt-1.5 h-3.5 w-3.5 shrink-0 text-cobalt" fill="none" aria-hidden>
-                    <path
-                      d="M4 10.5 L8 14.5 L16 6"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <Icon name="check" className="mt-1.5 h-3.5 w-3.5 text-cobalt" strokeWidth={2.5} />
                   <div className="min-w-0 flex-1">
                     <span className="font-hand inline-block text-[17px] leading-[1.1] font-bold text-[#1F1107] transition-transform duration-150 group-hover:translate-x-0.5 sm:text-[21px] sm:leading-[1.08]">
                       {c.title}

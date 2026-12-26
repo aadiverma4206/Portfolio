@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Doodle } from "@/components/doodle/doodle";
+import { Icon } from "@/components/doodle/icon";
 import { useSound } from "@/components/providers/sound";
 
 /** Type "chai" anywhere (outside inputs) for a little surprise. */
@@ -45,8 +46,12 @@ export function EasterEgg() {
           className="fixed bottom-24 left-1/2 z-[80] flex -translate-x-1/2 items-center gap-3 rounded-2xl bg-ink py-2.5 pl-2.5 pr-4 text-paper"
         >
           <Doodle name="cup" className="h-10 w-10 text-paper" draw />
-          <span className="text-sm">
-            You found the secret chai. <span className="font-hand text-lg text-cobalt-soft">cheers ☺</span>
+          <span className="inline-flex items-center gap-1.5 text-sm">
+            You found the secret chai.
+            <span className="font-hand inline-flex items-center gap-1 text-lg text-cobalt-soft">
+              cheers
+              <Icon name="smile" className="h-4 w-4" wobble />
+            </span>
           </span>
         </motion.div>
       )}

@@ -8,6 +8,7 @@ import { AboutPortrait } from "@/components/about-portrait";
 import { Annotation } from "@/components/doodle/annotation";
 import { Doodle } from "@/components/doodle/doodle";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
+import { Icon } from "@/components/doodle/icon";
 import { education, site, stack } from "@/content/site";
 import { BeliefNotes, EducationNotebook } from "@/components/about-notes";
 
@@ -60,9 +61,11 @@ export default function About() {
                 href={site.calUrl}
                 target={site.calUrl.startsWith("mailto:") ? undefined : "_blank"}
                 rel={site.calUrl.startsWith("mailto:") ? undefined : "noreferrer"}
-                className="press rounded-full bg-ink px-5 py-3 text-[15px] text-paper hover:bg-ink-2"
+                className="press inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[15px] text-paper hover:bg-ink-2"
               >
-                Book a call ↗
+                <Icon name="calendar" className="h-4 w-4 text-paper/85" />
+                Book a call
+                <Icon name="arrow-up-right" className="h-4 w-4 text-paper/75" />
               </a>
               <Link href="/#work" className="press rounded-full border border-ink/15 px-5 py-3 text-[15px] hover:border-ink/40">
                 See work

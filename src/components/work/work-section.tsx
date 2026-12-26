@@ -8,6 +8,7 @@ import type { Project } from "@/content/site";
 import { Cover } from "./cover";
 import { useSound } from "@/components/providers/sound";
 import { DrawOnView } from "@/components/doodle/draw-on-view";
+import { Icon } from "@/components/doodle/icon";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -59,8 +60,10 @@ export function WorkSection({ projects }: { projects: Project[] }) {
           </div>
           )}
           {kinds.length <= 1 && (
-            <a href="https://github.com/aadiverma4206" target="_blank" rel="noreferrer" className="squiggle text-[15px] text-ink-2">
-              More on GitHub ↗
+            <a href="https://github.com/aadiverma4206" target="_blank" rel="noreferrer" className="squiggle inline-flex items-center gap-1.5 text-[15px] text-ink-2">
+              <Icon name="github" className="h-4 w-4" />
+              More on GitHub
+              <Icon name="arrow-up-right" className="h-3.5 w-3.5 text-ink-3" />
             </a>
           )}
         </div>
@@ -123,7 +126,7 @@ function Card({ project, index }: { project: Project; index: number }) {
   return (
     <Link
       href={`/work/${project.slug}`}
-      data-cursor="open case ↗"
+      data-cursor="open case"
       onPointerEnter={() => play("tick")}
       className="group block outline-none"
     >
@@ -150,7 +153,7 @@ function Card({ project, index }: { project: Project; index: number }) {
           <div className="mt-6 flex items-center justify-between gap-4">
             <span className="font-hand text-[22px] leading-none text-ink-2">{project.role}</span>
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink text-paper transition-transform duration-200 ease-[var(--ease-out)] group-hover:-rotate-45">
-              →
+              <Icon name="arrow-right" className="h-5 w-5" strokeWidth={2} />
             </span>
           </div>
         </div>

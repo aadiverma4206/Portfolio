@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Doodle } from "@/components/doodle/doodle";
+import { Icon } from "@/components/doodle/icon";
 import { useSound } from "@/components/providers/sound";
 import type { Doodle as DoodleName } from "@/content/site";
 import { createLocalStore } from "@/lib/local-store";
@@ -150,7 +151,10 @@ export function Guestbook() {
               className="aspect-[4/3] w-full cursor-crosshair touch-none rounded-[18px] bg-[radial-gradient(#e7e3da_1px,transparent_1.4px)] [background-size:16px_16px]"
             />
             {!dirty && (
-              <span className="font-hand pointer-events-none absolute inset-0 grid place-items-center text-[26px] text-ink-3">draw here ✎</span>
+              <span className="font-hand pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-[26px] text-ink-3">
+                draw here
+                <Icon name="pencil" className="h-5 w-5" wobble />
+              </span>
             )}
           </div>
 
@@ -173,9 +177,10 @@ export function Guestbook() {
             <button
               onClick={pin}
               disabled={!dirty}
-              className="press rounded-full bg-ink px-4 py-2 text-sm text-paper transition-opacity duration-150 disabled:opacity-30"
+              className="press inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm text-paper transition-opacity duration-150 disabled:opacity-30"
             >
-              Pin it ↗
+              <Icon name="pin" className="h-3.5 w-3.5" />
+              Pin it
             </button>
           </div>
         </div>
